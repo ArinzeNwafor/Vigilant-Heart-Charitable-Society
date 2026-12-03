@@ -1940,13 +1940,11 @@
             <div class="vhcs-speech-backdrop"></div>
             <div class="vhcs-speech-dialog">
                 <button type="button" class="vhcs-speech-close" aria-label="Close"><span class="fa fa-times"></span></button>
-                <div class="vhcs-speech-hero">
-                    <img src="images/resource/world-orphan-day-2026.jpg" alt="World Orphan Day Celebration 2026 - Mrs. Maria Iriowen Osawemen speaking with children">
-                </div>
-                <div class="vhcs-speech-header">
+                <img class="vhcs-speech-banner" src="images/resource/world-orphan-day-2026.jpg" alt="World Orphan Day Celebration 2026">
+                <div class="vhcs-speech-title-wrap">
                     <span class="vhcs-speech-eyebrow">World Orphan Day Celebration 2026</span>
-                    <h3 id="orphans-day-title">Theme: Restoring Hope and Protecting Every Child</h3>
-                    <div class="vhcs-speech-meta">Speaker: <strong>Mrs. Maria Iriowen Osawemen</strong> &bull; Founder &amp; Administrator, VHCS</div>
+                    <h3 id="orphans-day-title">Restoring Hope and Protecting Every Child</h3>
+                    <div class="vhcs-speech-meta">Address by <strong>Mrs. Maria Iriowen Osawemen</strong></div>
                 </div>
                 <div class="vhcs-speech-body">
                     <p class="vhcs-speech-salutation">Distinguished guests, Ladies and gentlemen, our dear children.</p>
@@ -1954,19 +1952,21 @@
                     <p>The message of this year&rsquo;s theme is that every child, regardless of background or circumstances, deserves love, care, protection and the opportunity to fulfil their potential.</p>
                     <p>We must understand that an orphanage should be more than a shelter where children are fed and clothed. It should be a place where children find love, discover their talents, receive quality education and develop the confidence to face the future.</p>
                     <p>It must be stressed that protecting children is not the responsibility of orphanages alone. It is a collective responsibility. Government at all levels, religious institutions, families, communities, organizations and individuals all have important roles to play. We must protect children against abuse, neglect, exploitation and discrimination while also giving them access to quality education, healthcare and a safe environment in which to grow.</p>
-                    <div class="vhcs-speech-callout">
-                        &ldquo;Now, to our dear children, I want you to remember this: your circumstances today do not determine your future. Do not let failure define your life, but let it teach you. You are precious, you are gifted and you have great potential. Believe in yourselves, work hard, respect others, remain hopeful and trust in God.&rdquo;
-                    </div>
+                    <p>Now, to our dear children, I want you to remember this: your circumstances today do not determine your future. Do not let failure define your life, but let it teach you. You are precious, you are gifted and you have great potential. Believe in yourselves, work hard, respect others, remain hopeful and trust in God.</p>
                     <p>At Vigilant Heart Charitable Society orphanage, we believe that charity is not simply about giving; it is also about understanding, caring and standing by those in need. Our commitment is to help transform despair into hope and give every child an opportunity to build a meaningful future.</p>
                     <p>As we celebrate today, let us renew our commitment to ensuring that no child is forgotten, no child is abandoned to despair and no child is denied the opportunity to dream and succeed. Let us restore hope and give every child a reason to smile.</p>
-                    <p class="vhcs-speech-signoff">Thank you and may God bless you all.</p>
+                    <p>Thank you and may God bless you all.</p>
                 </div>
-                <div class="vhcs-speech-footer">
-                    <div class="vhcs-speech-footer-btns">
-                        <a href="#" class="vhcs-keynote-btn donate-box-btn" id="speech-donate-btn">Support Our Children</a>
-                        <a href="sponsor.html" class="vhcs-speech-btn-sec">Sponsor a Child</a>
+                <div class="vhcs-speech-sig">
+                    <img src="images/resource/signature.png" alt="Mrs. Maria Iriowen Osawemen signature">
+                    <div>
+                        <strong>Mrs. Maria Iriowen Osawemen</strong>
+                        <span>Founder &amp; Administrator, VHCS</span>
                     </div>
-                    <button type="button" class="vhcs-speech-btn-sec vhcs-speech-close-btn">Close</button>
+                </div>
+                <div class="vhcs-speech-actions">
+                    <a href="#" class="vhcs-keynote-btn donate-box-btn" id="speech-donate-btn">Support Our Children</a>
+                    <a href="sponsor.html" class="vhcs-keynote-sub">Sponsor a Child</a>
                 </div>
             </div>
         </div>
@@ -3302,11 +3302,11 @@
 <script>
         (function() {
             var speechModal = document.getElementById('orphans-day-popup');
-            var speechShown = false;
+            var speechQueued = false;
 
             function openSpeechModal() {
                 if (!speechModal) return;
-                speechShown = true;
+                speechQueued = true;
                 speechModal.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
             }
@@ -3318,14 +3318,13 @@
             }
 
             if (speechModal) {
-                setTimeout(openSpeechModal, 2500);
                 document.querySelectorAll('.open-orphans-day-modal').forEach(function(el) {
                     el.addEventListener('click', function(e) {
                         e.preventDefault();
                         openSpeechModal();
                     });
                 });
-                speechModal.querySelectorAll('.vhcs-speech-close, .vhcs-speech-close-btn, .vhcs-speech-backdrop').forEach(function(el) {
+                speechModal.querySelectorAll('.vhcs-speech-close, .vhcs-speech-backdrop').forEach(function(el) {
                     el.addEventListener('click', closeSpeechModal);
                 });
                 var speechDonateBtn = document.getElementById('speech-donate-btn');
@@ -3346,15 +3345,20 @@
             var shown = false;
 
             function show() {
-                if (shown || speechShown) return;
+                if (shown) return;
                 shown = true;
                 popup.classList.add('flyer-popup-open');
                 document.body.style.overflow = 'hidden';
             }
 
             function hide() {
+                var wasOpen = popup.classList.contains('flyer-popup-open');
                 popup.classList.remove('flyer-popup-open');
                 document.body.style.overflow = '';
+                if (wasOpen && speechModal && !speechQueued) {
+                    speechQueued = true;
+                    setTimeout(openSpeechModal, 2500);
+                }
             }
             setTimeout(show, 7000);
             var closeBtn = popup.querySelector('.flyer-popup-close');
