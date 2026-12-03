@@ -403,33 +403,35 @@
     .vhcs-keynote-body h2 { font-size: 21px; }
 }
 
-/* World Orphan Day Speech Popup Modal (clean editorial letter) */
+/* World Orphan Day Speech Popup Modal (2-column editorial letter) */
 .vhcs-speech-modal { position: fixed; inset: 0; z-index: 10005; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
 .vhcs-speech-modal.is-open { opacity: 1; visibility: visible; }
 .vhcs-speech-backdrop { position: absolute; inset: 0; background: rgba(20, 17, 40, 0.78); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.vhcs-speech-dialog { position: relative; z-index: 1; width: 100%; max-width: 680px; max-height: 90vh; background: #ffffff; border-radius: 6px; overflow-y: auto; padding: 40px 44px 36px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); transform: translateY(12px); transition: transform .35s ease; }
+.vhcs-speech-dialog { position: relative; z-index: 1; width: 100%; max-width: 920px; max-height: 88vh; background: #ffffff; border-radius: 6px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); transform: translateY(12px); transition: transform .35s ease; }
 .vhcs-speech-modal.is-open .vhcs-speech-dialog { transform: translateY(0); }
-.vhcs-speech-close { position: sticky; float: right; top: -18px; margin: -18px -18px 8px 12px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e7e0d6; background: #ffffff; color: #1d1747; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.vhcs-speech-close { position: absolute; top: 14px; right: 14px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e7e0d6; background: #ffffff; color: #1d1747; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease, border-color .25s ease; }
 .vhcs-speech-close:hover { background: #f57134; border-color: #f57134; color: #ffffff; }
-.vhcs-speech-banner { display: block; width: auto; max-width: 100%; max-height: 250px; margin: 0 auto 24px; border-radius: 4px; object-fit: contain; }
-.vhcs-speech-title-wrap { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #ece5dc; }
+.vhcs-speech-media { background: #f6f2eb; border-right: 1px solid #ece5dc; padding: 28px 22px; display: flex; align-items: center; justify-content: center; }
+.vhcs-speech-banner { display: block; width: 100%; max-height: 100%; height: auto; border-radius: 4px; object-fit: contain; }
+.vhcs-speech-content { padding: 36px 42px 34px; overflow-y: auto; max-height: 88vh; }
+.vhcs-speech-title-wrap { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ece5dc; padding-right: 34px; }
 .vhcs-speech-eyebrow { display: block; font-family: 'Rubik', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: #f57134; margin-bottom: 6px; }
-.vhcs-speech-title-wrap h3 { font-family: 'Prata', serif; font-size: 25px; line-height: 1.32; color: #1d1747; margin: 0 0 6px; }
+.vhcs-speech-title-wrap h3 { font-family: 'Prata', serif; font-size: 24px; line-height: 1.32; color: #1d1747; margin: 0 0 6px; }
 .vhcs-speech-meta { font-family: 'Rubik', sans-serif; font-size: 13px; color: #6b6685; }
 .vhcs-speech-meta strong { color: #1d1747; }
-.vhcs-speech-body { font-family: 'Rubik', sans-serif; font-size: 15px; line-height: 1.85; color: #474357; }
-.vhcs-speech-body p { margin: 0 0 15px; }
+.vhcs-speech-body { font-family: 'Rubik', sans-serif; font-size: 14.5px; line-height: 1.82; color: #474357; }
+.vhcs-speech-body p { margin: 0 0 14px; }
 .vhcs-speech-body p.vhcs-speech-salutation { font-weight: 600; color: #1d1747; }
-.vhcs-speech-sig { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #ece5dc; }
-.vhcs-speech-sig img { max-width: 120px; height: auto; display: block; }
-.vhcs-speech-sig strong { display: block; font-family: 'Prata', serif; font-size: 16px; color: #1d1747; }
+.vhcs-speech-sig { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #ece5dc; }
+.vhcs-speech-sig img { max-width: 115px; height: auto; display: block; }
+.vhcs-speech-sig strong { display: block; font-family: 'Prata', serif; font-size: 15px; color: #1d1747; }
 .vhcs-speech-sig span { font-family: 'Rubik', sans-serif; font-size: 13px; color: #6b6685; }
-.vhcs-speech-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-@media (max-width: 767px) {
+@media (max-width: 820px) {
     .vhcs-speech-modal { padding: 12px; }
-    .vhcs-speech-dialog { padding: 28px 22px 24px; }
-    .vhcs-speech-close { top: -10px; margin: -10px -6px 8px 10px; }
-    .vhcs-speech-banner { max-height: 190px; margin-bottom: 18px; }
+    .vhcs-speech-dialog { grid-template-columns: 1fr; overflow-y: auto; max-width: 600px; }
+    .vhcs-speech-media { border-right: none; border-bottom: 1px solid #ece5dc; padding: 20px 22px; }
+    .vhcs-speech-banner { max-height: 200px; width: auto; max-width: 100%; }
+    .vhcs-speech-content { padding: 24px 22px; overflow-y: visible; max-height: none; }
     .vhcs-speech-title-wrap h3 { font-size: 21px; }
     .vhcs-speech-body { font-size: 14px; }
 }
