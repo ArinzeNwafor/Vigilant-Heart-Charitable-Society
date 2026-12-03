@@ -411,8 +411,8 @@
 .vhcs-speech-modal.is-open .vhcs-speech-dialog { transform: translateY(0); }
 .vhcs-speech-close { position: absolute; top: 14px; right: 14px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e7e0d6; background: #ffffff; color: #1d1747; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease, border-color .25s ease; }
 .vhcs-speech-close:hover { background: #f57134; border-color: #f57134; color: #ffffff; }
-.vhcs-speech-media { background: #f6f2eb; border-right: 1px solid #ece5dc; padding: 28px 22px; display: flex; align-items: center; justify-content: center; }
-.vhcs-speech-banner { display: block; width: 100%; max-height: 100%; height: auto; border-radius: 4px; object-fit: contain; }
+.vhcs-speech-media { background: #f6f2eb; border-right: 1px solid #ece5dc; padding: 0; overflow: hidden; display: flex; }
+.vhcs-speech-banner { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: center; }
 .vhcs-speech-content { padding: 36px 42px 34px; overflow-y: auto; max-height: 88vh; }
 .vhcs-speech-title-wrap { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ece5dc; padding-right: 34px; }
 .vhcs-speech-eyebrow { display: block; font-family: 'Rubik', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: #f57134; margin-bottom: 6px; }
@@ -429,8 +429,8 @@
 @media (max-width: 820px) {
     .vhcs-speech-modal { padding: 12px; }
     .vhcs-speech-dialog { grid-template-columns: 1fr; overflow-y: auto; max-width: 600px; }
-    .vhcs-speech-media { border-right: none; border-bottom: 1px solid #ece5dc; padding: 20px 22px; }
-    .vhcs-speech-banner { max-height: 200px; width: auto; max-width: 100%; }
+    .vhcs-speech-media { border-right: none; border-bottom: 1px solid #ece5dc; padding: 0; height: 220px; }
+    .vhcs-speech-banner { width: 100%; height: 100%; max-height: none; object-fit: cover; }
     .vhcs-speech-content { padding: 24px 22px; overflow-y: visible; max-height: none; }
     .vhcs-speech-title-wrap h3 { font-size: 21px; }
     .vhcs-speech-body { font-size: 14px; }
