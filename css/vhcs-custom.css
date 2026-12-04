@@ -347,7 +347,7 @@
 .vhcs-photo-track { display: flex; flex-direction: column; will-change: transform; }
 .vhcs-photo-group { display: grid; grid-template-columns: 1fr; gap: 18px; padding-bottom: 18px; }
 .vhcs-photo-card { margin: 0; overflow: hidden; border-radius: 4px; background: #f4f2ed; aspect-ratio: 4 / 3; }
-.vhcs-photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vhcs-photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .vhcs-photo-up .vhcs-photo-track { animation: vhcs-photo-scroll-up 22s linear infinite; }
 .vhcs-photo-down .vhcs-photo-track { animation: vhcs-photo-scroll-down 22s linear infinite; }
 .vhcs-photo-third .vhcs-photo-track { animation-duration: 22s; animation-delay: -11s; }
@@ -411,6 +411,7 @@
 .vhcs-speech-close:hover { background: #f57134; border-color: #f57134; color: #ffffff; }
 .vhcs-speech-media { background: #f6f2eb; border-right: 1px solid #ece5dc; padding: 0; overflow: hidden; display: flex; }
 .vhcs-speech-banner { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: center; }
+#orphans-day-popup .vhcs-speech-banner { object-fit: contain; background: #faf6ef; }
 .vhcs-speech-content { padding: 36px 42px 34px; overflow-y: auto; max-height: 88vh; }
 .vhcs-speech-title-wrap { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #ece5dc; padding-right: 34px; }
 .vhcs-speech-eyebrow { display: block; font-family: 'Rubik', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: #f57134; margin-bottom: 6px; }
