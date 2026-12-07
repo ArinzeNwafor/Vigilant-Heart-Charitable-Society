@@ -646,41 +646,254 @@
             </div>
         </section>
 
-        <!-- Our Vision Section / Funfacts -->
-        <section id="our-vision" class="funfacts-section" style="background: linear-gradient(rgba(29, 23, 71, 0.85), rgba(29, 23, 71, 0.85)), url(images/background/bg-6.jpg) center/cover; padding: 100px 0;">
+        <!-- Our Vision Section / Impact Ledger -->
+        <style>
+            .vhcs-vision {
+                position: relative;
+                padding: 96px 0 92px;
+                background: url('images/background/bg-6.jpg') center 30% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-vision::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(160deg, rgba(16, 13, 42, 0.78) 0%, rgba(22, 18, 56, 0.86) 55%, rgba(12, 10, 32, 0.94) 100%);
+            }
+            .vhcs-vision .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-vision-head {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+                gap: 48px;
+                align-items: end;
+                margin-bottom: 52px;
+            }
+            .vhcs-vision-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.8px;
+                color: #f57134;
+                margin-bottom: 14px;
+            }
+            .vhcs-vision-kicker::before {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-vision-head h2 {
+                font-family: 'Prata', serif;
+                font-size: 42px;
+                line-height: 1.2;
+                color: #ffffff;
+                margin: 0;
+            }
+            .vhcs-vision-quote {
+                border-left: 3px solid #f57134;
+                padding: 4px 0 4px 26px;
+            }
+            .vhcs-vision-quote blockquote {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                line-height: 1.5;
+                color: #ffffff;
+                margin: 0 0 10px;
+                font-style: italic;
+            }
+            .vhcs-vision-quote p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.76);
+                margin: 0;
+            }
+            .vhcs-vision-ledger {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                background: rgba(15, 12, 38, 0.56);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .vhcs-vision-bay {
+                position: relative;
+                padding: 36px 34px 34px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-vision-bay::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 2px;
+                background: #f57134;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.3s ease;
+            }
+            .vhcs-vision-bay:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .vhcs-vision-bay:hover::before {
+                transform: scaleX(1);
+            }
+            .vhcs-vision-bay + .vhcs-vision-bay {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .vhcs-vision-idx {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 18px;
+            }
+            .vhcs-vision-bay .count-box {
+                font-family: 'Prata', serif;
+                font-size: 56px;
+                line-height: 1;
+                color: #ffffff;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: baseline;
+                gap: 3px;
+            }
+            .vhcs-vision-bay .count-plus {
+                color: #f57134;
+                font-size: 38px;
+                font-family: 'Rubik', sans-serif;
+                font-weight: 600;
+            }
+            .vhcs-vision-bay h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                line-height: 1.35;
+                color: #ffffff;
+                margin: 0 0 6px;
+            }
+            .vhcs-vision-bay p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.68);
+                margin: 0;
+            }
+            .vhcs-vision-foot {
+                margin-top: 26px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            .vhcs-vision-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1.5px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease, gap 0.25s ease;
+            }
+            .vhcs-vision-cta:hover {
+                color: #f57134;
+                gap: 11px;
+            }
+            @media (max-width: 991px) {
+                .vhcs-vision-head {
+                    grid-template-columns: 1fr;
+                    gap: 24px;
+                    margin-bottom: 38px;
+                }
+                .vhcs-vision-head h2 {
+                    font-size: 35px;
+                }
+                .vhcs-vision-ledger {
+                    grid-template-columns: 1fr;
+                }
+                .vhcs-vision-bay + .vhcs-vision-bay {
+                    border-left: none;
+                    border-top: 1px solid rgba(255, 255, 255, 0.14);
+                }
+            }
+            @media (max-width: 767px) {
+                .vhcs-vision {
+                    padding: 72px 0 68px;
+                }
+                .vhcs-vision-head h2 {
+                    font-size: 29px;
+                }
+                .vhcs-vision-quote {
+                    padding-left: 18px;
+                }
+                .vhcs-vision-quote blockquote {
+                    font-size: 19px;
+                }
+                .vhcs-vision-bay {
+                    padding: 28px 24px;
+                }
+                .vhcs-vision-bay .count-box {
+                    font-size: 46px;
+                }
+            }
+        </style>
+        <section id="our-vision" class="vhcs-vision">
             <div class="auto-container">
-                <div class="sec-title text-center text-white mb-5">
-                    <span class="subtitle">Our Dream</span>
-                    <h2 class="text-white">The Vision We Hold</h2>
-                    <div class="text text-white mt-3">
-                        <p class="quote-text" style="font-size: 1.2rem; font-style: italic;">"Spreading the hidden power of optimism."</p>
+                <div class="vhcs-vision-head">
+                    <div>
+                        <span class="vhcs-vision-kicker">Our Dream</span>
+                        <h2>The Vision We Hold</h2>
+                    </div>
+                    <div class="vhcs-vision-quote">
+                        <blockquote>&ldquo;Spreading the hidden power of optimism.&rdquo;</blockquote>
+                        <p>Since 2007 in Lagos, turning everyday compassion into steady shelter, education, healthcare, and family warmth for every child.</p>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 counter-block">
-                        <div class="inner-box text-center" style="border: none;">
-                            <div class="count-outer count-box" style="font-size: 50px; font-weight: 700; color: #fff;">
-                                <span class="count-text" data-speed="3000" data-stop="80">0</span>+
-                            </div>
-                            <h4 style="color: #fff; margin-top: 15px;">Children Cared For</h4>
+                <div class="vhcs-vision-ledger">
+                    <div class="vhcs-vision-bay">
+                        <span class="vhcs-vision-idx">01 / HOME &amp; OUTREACH</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="80">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Children Cared For</h4>
+                        <p>Raised within a safe, nurturing home and supported across community schools.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 counter-block">
-                        <div class="inner-box text-center" style="border: none;">
-                            <div class="count-outer count-box" style="font-size: 50px; font-weight: 700; color: #fff;">
-                                <span class="count-text" data-speed="3000" data-stop="18">0</span>+
-                            </div>
-                            <h4 style="color: #fff; margin-top: 15px;">Years of Service</h4>
+                    <div class="vhcs-vision-bay">
+                        <span class="vhcs-vision-idx">02 / SINCE 2007</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="18">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Years of Service</h4>
+                        <p>Registered non-profit stewardship operating openly under Lagos State oversight.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 counter-block">
-                        <div class="inner-box text-center" style="border: none;">
-                            <div class="count-outer count-box" style="font-size: 50px; font-weight: 700; color: #fff;">
-                                <span class="count-text" data-speed="3000" data-stop="1250">0</span>+
-                            </div>
-                            <h4 style="color: #fff; margin-top: 15px;">Lives Impacted</h4>
+                    <div class="vhcs-vision-bay">
+                        <span class="vhcs-vision-idx">03 / COMMUNITY REACH</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="1250">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Lives Impacted</h4>
+                        <p>Touched through residential care, education sponsorship, meals, and crisis aid.</p>
                     </div>
+                </div>
+                <div class="vhcs-vision-foot">
+                    <span>Every milestone represents a young life known by name and supported to thrive.</span>
+                    <a href="sponsor.html" class="vhcs-vision-cta">Partner With Our Vision <i class="fa fa-angle-right"></i></a>
                 </div>
             </div>
         </section>
