@@ -1565,317 +1565,435 @@
         </section>
 
         <!-- Our Team Section -->
-        <section id="our-team" class="team-section-custom" style="padding: 100px 0; background: #f8f9fa;">
+        <section id="our-team" class="vhcs-team-section">
             <style>
-                .team-section-custom .group-title {
-                    font-family: 'Prata', serif;
-                    color: #1d1747;
-                    font-size: 28px;
-                    margin-bottom: 20px;
-                    margin-top: 40px;
-                    padding-bottom: 10px;
-                    position: relative;
-                    display: inline-block;
+                .vhcs-team-section {
+                    padding: 96px 0 92px;
+                    background: #f8f9fa;
                 }
-                .team-section-custom .group-title::after {
+                .vhcs-team-head {
+                    text-align: center;
+                    max-width: 620px;
+                    margin: 0 auto 46px;
+                }
+                .vhcs-team-kicker {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 12px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.7px;
+                    color: #f57134;
+                    margin-bottom: 12px;
+                }
+                .vhcs-team-kicker::before,
+                .vhcs-team-kicker::after {
                     content: '';
-                    position: absolute;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    bottom: 0;
-                    width: 50px;
-                    height: 3px;
-                    background: var(--theme-color-two);
+                    width: 24px;
+                    height: 2px;
+                    background: #f57134;
+                    flex-shrink: 0;
                 }
-                .team-placeholder-img {
-                    height: 250px; 
-                    background-color: var(--theme-color-two); 
-                    display: flex; 
-                    align-items: center; 
-                    justify-content: center;
-                    transition: all 0.3s ease;
+                .vhcs-team-head h2 {
+                    font-family: 'Prata', serif;
+                    font-size: 40px;
+                    line-height: 1.2;
+                    color: #1d1747;
+                    margin: 0 0 12px;
                 }
-                .news-block-two .inner-box:hover .team-placeholder-img {
-                    background-color: #1d1747;
+                .vhcs-team-head p {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 15px;
+                    line-height: 1.7;
+                    color: #5f5b70;
+                    margin: 0;
                 }
-                .team-section-custom .owl-nav {
+                .vhcs-stewards-card {
+                    background: #ffffff;
+                    border: 1px solid #e7e0d6;
+                    border-radius: 4px;
+                    overflow: hidden;
+                    box-shadow: 0 18px 44px rgba(29, 23, 71, 0.06);
+                    margin-bottom: 54px;
+                }
+                .vhcs-stewards-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+                }
+                .vhcs-stewards-photo {
+                    position: relative;
+                    min-height: 310px;
+                    background: #0e0e10;
+                }
+                .vhcs-stewards-photo img {
+                    width: 100%;
+                    height: 100%;
+                    max-height: 360px;
+                    object-fit: cover;
+                    object-position: center top;
+                    display: block;
+                }
+                .vhcs-stewards-copy {
+                    background: #f6f2eb;
+                    border-left: 1px solid #e7e0d6;
+                    padding: 38px 42px;
                     display: flex;
+                    flex-direction: column;
                     justify-content: center;
-                    gap: 15px;
-                    margin-top: 15px;
                 }
-                .team-section-custom .owl-nav .owl-prev,
-                .team-section-custom .owl-nav .owl-next {
-                    width: 45px;
-                    height: 45px;
-                    background: #fff !important;
-                    border: 1px solid #e0e0e0 !important;
-                    border-radius: 50% !important;
-                    display: flex !important;
+                .vhcs-stewards-tag {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.6px;
+                    color: #f57134;
+                    margin-bottom: 10px;
+                }
+                .vhcs-stewards-tag::before {
+                    content: '';
+                    width: 24px;
+                    height: 2px;
+                    background: #f57134;
+                    flex-shrink: 0;
+                }
+                .vhcs-stewards-copy h3 {
+                    font-family: 'Prata', serif;
+                    font-size: 26px;
+                    line-height: 1.32;
+                    color: #1d1747;
+                    margin: 0 0 12px;
+                }
+                .vhcs-stewards-copy p {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 14.5px;
+                    line-height: 1.75;
+                    color: #5f5b70;
+                    margin: 0 0 16px;
+                }
+                .vhcs-stewards-meta {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    color: #1d1747;
+                    padding-top: 14px;
+                    border-top: 1px solid #e0d7c9;
+                }
+                .vhcs-gov-header {
+                    display: flex;
+                    align-items: baseline;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    margin-bottom: 18px;
+                }
+                .vhcs-gov-header h3 {
+                    font-family: 'Prata', serif;
+                    font-size: 26px;
+                    color: #1d1747;
+                    margin: 0;
+                }
+                .vhcs-gov-header span {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.6px;
+                    color: #f57134;
+                }
+                .vhcs-trustees-sheet {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    background: #ffffff;
+                    border: 1px solid #e7e0d6;
+                    border-top: 3px solid #1d1747;
+                    border-radius: 4px;
+                    box-shadow: 0 14px 36px rgba(29, 23, 71, 0.05);
+                    overflow: hidden;
+                    margin-bottom: 50px;
+                }
+                .vhcs-trustee-bay {
+                    padding: 32px 28px;
+                    transition: background 0.25s ease;
+                }
+                .vhcs-trustee-bay + .vhcs-trustee-bay {
+                    border-left: 1px solid #efe9e1;
+                }
+                .vhcs-trustee-bay:hover {
+                    background: #fcfaf7;
+                }
+                .vhcs-trustee-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 18px;
+                }
+                .vhcs-trustee-seal {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    background: #f6f2eb;
+                    border: 1px solid #dfd6c9;
+                    display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    color: #1d1747 !important;
-                    font-size: 18px !important;
-                    transition: all 0.3s ease !important;
-                    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+                    font-family: 'Prata', serif;
+                    font-size: 16px;
+                    color: #1d1747;
                 }
-                .team-section-custom .owl-nav .owl-prev:hover,
-                .team-section-custom .owl-nav .owl-next:hover {
-                    background: var(--theme-color-two) !important;
-                    color: #fff !important;
-                    border-color: var(--theme-color-two) !important;
-                    box-shadow: 0 4px 15px rgba(245, 113, 52, 0.3);
+                .vhcs-trustee-idx {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 11px;
+                    font-weight: 700;
+                    letter-spacing: 1.4px;
+                    color: #a19bb0;
                 }
-                .team-section-custom .owl-dots {
-                    display: flex;
-                    justify-content: center;
-                    margin-top: 15px;
+                .vhcs-trustee-bay h4 {
+                    font-family: 'Prata', serif;
+                    font-size: 20px;
+                    line-height: 1.35;
+                    color: #1d1747;
+                    margin: 0 0 6px;
                 }
-                .team-section-custom .owl-dots .owl-dot {
-                    width: 10px;
-                    height: 10px;
-                    border-radius: 50%;
-                    background: #ddd !important;
-                    margin: 0 5px;
-                    transition: all 0.3s ease;
+                .vhcs-trustee-role {
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 12px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.1px;
+                    color: #f57134;
                 }
-                .team-section-custom .owl-dots .owl-dot.active {
-                    background: var(--theme-color-two) !important;
-                    transform: scale(1.3);
+                .vhcs-council-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    background: #ffffff;
+                    border: 1px solid #e7e0d6;
+                    border-radius: 4px;
+                    box-shadow: 0 14px 36px rgba(29, 23, 71, 0.05);
+                    overflow: hidden;
                 }
-                /* Equal height cards for carousel */
-                .team-section-custom .owl-stage {
-                    display: flex;
-                    align-items: stretch;
-                }
-                .team-section-custom .owl-item {
-                    display: flex;
-                }
-                .team-section-custom .news-block-two {
-                    display: flex;
-                    width: 100%;
-                }
-                .team-section-custom .news-block-two .inner-box {
+                .vhcs-council-cell {
+                    padding: 26px 24px;
+                    border-bottom: 1px solid #efe9e1;
+                    border-right: 1px solid #efe9e1;
+                    transition: background 0.25s ease;
                     display: flex;
                     flex-direction: column;
-                    width: 100%;
+                    justify-content: space-between;
                 }
-                .team-section-custom .news-block-two .lower-content {
-                    flex-grow: 1;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
+                .vhcs-council-cell:nth-child(4n) {
+                    border-right: none;
+                }
+                .vhcs-council-cell:nth-child(n+5) {
+                    border-bottom: none;
+                }
+                .vhcs-council-cell:hover {
+                    background: #fcfaf7;
+                }
+                .vhcs-council-num {
+                    display: block;
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 11px;
+                    font-weight: 700;
+                    letter-spacing: 1.4px;
+                    color: #f57134;
+                    margin-bottom: 10px;
+                }
+                .vhcs-council-cell h4 {
+                    font-family: 'Prata', serif;
+                    font-size: 17px;
+                    line-height: 1.4;
+                    color: #1d1747;
+                    margin: 0 0 10px;
+                }
+                .vhcs-council-role {
+                    display: inline-block;
+                    font-family: 'Rubik', sans-serif;
+                    font-size: 11.5px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.9px;
+                    color: #5f5b70;
+                    padding-top: 10px;
+                    border-top: 1px solid #f2ede6;
+                }
+                @media (max-width: 1199px) {
+                    .vhcs-council-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .vhcs-council-cell:nth-child(4n) {
+                        border-right: 1px solid #efe9e1;
+                    }
+                    .vhcs-council-cell:nth-child(2n) {
+                        border-right: none;
+                    }
+                    .vhcs-council-cell:nth-child(n+5) {
+                        border-bottom: 1px solid #efe9e1;
+                    }
+                    .vhcs-council-cell:nth-child(n+7) {
+                        border-bottom: none;
+                    }
+                }
+                @media (max-width: 991px) {
+                    .vhcs-stewards-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .vhcs-stewards-copy {
+                        border-left: none;
+                        border-top: 1px solid #e7e0d6;
+                        padding: 30px 28px;
+                    }
+                    .vhcs-trustees-sheet {
+                        grid-template-columns: 1fr;
+                    }
+                    .vhcs-trustee-bay + .vhcs-trustee-bay {
+                        border-left: none;
+                        border-top: 1px solid #efe9e1;
+                    }
+                }
+                @media (max-width: 767px) {
+                    .vhcs-team-section {
+                        padding: 72px 0 68px;
+                    }
+                    .vhcs-team-head h2 {
+                        font-size: 30px;
+                    }
+                    .vhcs-stewards-copy {
+                        padding: 26px 22px;
+                    }
+                    .vhcs-council-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .vhcs-council-cell {
+                        border-right: none !important;
+                        border-bottom: 1px solid #efe9e1 !important;
+                        padding: 22px 22px;
+                    }
+                    .vhcs-council-cell:last-child {
+                        border-bottom: none !important;
+                    }
                 }
             </style>
             <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 30px;">
-                    <span class="subtitle">Our Leadership</span>
+                <div class="vhcs-team-head">
+                    <span class="vhcs-team-kicker">Our Leadership</span>
                     <h2>Meet Our Dedicated Team</h2>
+                    <p>Stewards, trustees, and officers safeguarding every child's welfare, education, and daily care at VHCS.</p>
                 </div>
-                
+
                 <!-- Co-Founding Stewardship Highlight -->
-                <div style="background: #ffffff; border: 1px solid #e7e0d6; border-radius: 6px; overflow: hidden; box-shadow: 0 14px 36px rgba(29,23,71,0.06); margin: 0 auto 48px; max-width: 960px;">
-                    <div class="row no-gutters align-items-stretch">
-                        <div class="col-md-5">
-                            <img src="images/resource/mummyndaddy.png" alt="Barr. Matthew Umakhihe Osawemen and Mrs. Maria Iriowen Osawemen" style="width: 100%; height: 100%; min-height: 290px; max-height: 360px; object-fit: cover; object-position: center top; display: block;" loading="lazy" decoding="async">
+                <div class="vhcs-stewards-card">
+                    <div class="vhcs-stewards-grid">
+                        <div class="vhcs-stewards-photo">
+                            <img src="images/resource/mummyndaddy.png" alt="Barr. Matthew Umakhihe Osawemen and Mrs. Maria Iriowen Osawemen" loading="lazy" decoding="async">
                         </div>
-                        <div class="col-md-7" style="background: #f6f2eb; padding: 34px 36px; display: flex; flex-direction: column; justify-content: center;">
-                            <span style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Rubik', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: #f57134; margin-bottom: 10px;">
-                                <span style="width: 24px; height: 2px; background: #f57134; display: inline-block;"></span>
-                                Founding Stewardship
-                            </span>
-                            <h3 style="font-family: 'Prata', serif; font-size: 24px; line-height: 1.35; color: #1d1747; margin: 0 0 12px;">Barr. Matthew &amp; Mrs. Maria Osawemen</h3>
-                            <p style="font-family: 'Rubik', sans-serif; font-size: 14.5px; line-height: 1.75; color: #5f5b70; margin: 0 0 14px;">Serving together since VHCS's formal incorporation in 2007, Chairman Matthew Umakhihe Osawemen, Esq. NPOM and Founder &amp; Executive Director Mrs. Maria Iriowen Osawemen guide the home's governance, child welfare standards, and educational outreach in Lagos.</p>
-                            <div style="font-family: 'Rubik', sans-serif; font-size: 12.5px; font-weight: 600; color: #1d1747;">Board Chairman &amp; Executive Director &bull; Est. 2007</div>
+                        <div class="vhcs-stewards-copy">
+                            <span class="vhcs-stewards-tag">Founding Stewardship</span>
+                            <h3>Barr. Matthew &amp; Mrs. Maria Osawemen</h3>
+                            <p>Serving together since VHCS's formal incorporation in 2007, Chairman Matthew Umakhihe Osawemen, Esq. NPOM and Founder &amp; Executive Director Mrs. Maria Iriowen Osawemen guide the home's governance, child welfare standards, and educational outreach in Lagos.</p>
+                            <div class="vhcs-stewards-meta">Board Chairman &amp; Executive Director &bull; Est. 2007</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Board of Trustees -->
-                <div class="row">
-                    <div class="col-12 text-center">
-                        <h3 class="group-title">Board of Trustees</h3>
-                    </div>
+                <div class="vhcs-gov-header">
+                    <h3>Board of Trustees</h3>
+                    <span>01 &bull; Governing Trustees</span>
                 </div>
-                <div class="three-item-carousel owl-carousel owl-theme">
-                    <!-- Card 1 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <!-- 
-                                IMPORTANT: To use a real photo, uncomment the <img> tag below 
-                                and delete the <div class="team-placeholder-img"> block.
-                                -->
-                                <!-- <img src="images/resource/team-1.jpg" alt="Team Member" style="height: 250px; width: 100%; object-fit: cover;"> -->
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Maria I. Osawemen</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Founder/Coordinator</div>
-                            </div>
+                <div class="vhcs-trustees-sheet">
+                    <div class="vhcs-trustee-bay">
+                        <div class="vhcs-trustee-top">
+                            <span class="vhcs-trustee-seal">MO</span>
+                            <span class="vhcs-trustee-idx">TRUSTEE 01</span>
                         </div>
+                        <h4>Maria I. Osawemen</h4>
+                        <div class="vhcs-trustee-role">Founder / Coordinator</div>
                     </div>
-                    <!-- Card 2 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <!-- 
-                                IMPORTANT: To use a real photo, uncomment the <img> tag below 
-                                and delete the <div class="team-placeholder-img"> block.
-                                -->
-                                <!-- <img src="images/resource/team-1.jpg" alt="Team Member" style="height: 250px; width: 100%; object-fit: cover;"> -->
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Bridget Itsueli</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Director</div>
-                            </div>
+                    <div class="vhcs-trustee-bay">
+                        <div class="vhcs-trustee-top">
+                            <span class="vhcs-trustee-seal">BI</span>
+                            <span class="vhcs-trustee-idx">TRUSTEE 02</span>
                         </div>
+                        <h4>Bridget Itsueli</h4>
+                        <div class="vhcs-trustee-role">Director</div>
                     </div>
-                    <!-- Card 3 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <!-- 
-                                IMPORTANT: To use a real photo, uncomment the <img> tag below 
-                                and delete the <div class="team-placeholder-img"> block.
-                                -->
-                                <!-- <img src="images/resource/team-1.jpg" alt="Team Member" style="height: 250px; width: 100%; object-fit: cover;"> -->
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Osagie Agbonlahor</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Member/Secretary</div>
-                            </div>
+                    <div class="vhcs-trustee-bay">
+                        <div class="vhcs-trustee-top">
+                            <span class="vhcs-trustee-seal">OA</span>
+                            <span class="vhcs-trustee-idx">TRUSTEE 03</span>
                         </div>
+                        <h4>Osagie Agbonlahor</h4>
+                        <div class="vhcs-trustee-role">Member / Secretary</div>
                     </div>
                 </div>
 
-                
                 <!-- VHCS Management Council -->
-                <div class="row" style="margin-top: 60px;">
-                    <div class="col-12 text-center">
-                        <h3 class="group-title">VHCS Management Council</h3>
-                    </div>
+                <div class="vhcs-gov-header">
+                    <h3>VHCS Management Council</h3>
+                    <span>02 &bull; Executive &amp; Operational Council</span>
                 </div>
-                <div class="three-item-carousel owl-carousel owl-theme">
-                    <!-- Card 1 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Matthew Umakhihe Osawemen, Esq. NPOM</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Chairman</div>
-                            </div>
+                <div class="vhcs-council-grid">
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">01</span>
+                            <h4>Matthew Umakhihe Osawemen, Esq. NPOM</h4>
                         </div>
+                        <span class="vhcs-council-role">Chairman</span>
                     </div>
-                    <!-- Card 2 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Mrs. Maria Iriowen Osawemen</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Executive Director</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">02</span>
+                            <h4>Mrs. Maria Iriowen Osawemen</h4>
                         </div>
+                        <span class="vhcs-council-role">Executive Director</span>
                     </div>
-                    <!-- Card 3 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Mr. Oluwatayo Muyiwa</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Admin. Officer</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">03</span>
+                            <h4>Mr. Oluwatayo Muyiwa</h4>
                         </div>
+                        <span class="vhcs-council-role">Admin. Officer</span>
                     </div>
-                    <!-- Card 4 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Mrs. Izekeo Adegoke</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Welfare Officer</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">04</span>
+                            <h4>Mrs. Izekeo Adegoke</h4>
                         </div>
+                        <span class="vhcs-council-role">Welfare Officer</span>
                     </div>
-                    <!-- Card 5 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Mr. Iraoya Osawemen</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Social worker</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">05</span>
+                            <h4>Mr. Iraoya Osawemen</h4>
                         </div>
+                        <span class="vhcs-council-role">Social Worker</span>
                     </div>
-                    <!-- Card 6 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Arinze Nwafor</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Member</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">06</span>
+                            <h4>Arinze Nwafor</h4>
                         </div>
+                        <span class="vhcs-council-role">Member</span>
                     </div>
-                    <!-- Card 7 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Eromonsei Osamemen</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Member</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">07</span>
+                            <h4>Eromonsei Osamemen</h4>
                         </div>
+                        <span class="vhcs-council-role">Member</span>
                     </div>
-                    <!-- Card 8 -->
-                    <div class="news-block-two" style="margin-bottom: 0;">
-                        <div class="inner-box" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.06); background: #fff; margin: 15px;">
-                            <div class="image">
-                                <div class="team-placeholder-img">
-                                    <span class="flaticon-user" style="font-size: 80px; color: #fff;"></span>
-                                </div>
-                            </div>
-                            <div class="lower-content" style="padding: 22px 20px; text-align: center;">
-                                <h4 style="font-size: 20px; line-height: 1.4; font-weight: 700; margin-bottom: 5px; font-family: 'Prata', serif; color: #1d1747;">Ohiwei Osawemen</h4>
-                                <div class="designation" style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase;">Member</div>
-                            </div>
+                    <div class="vhcs-council-cell">
+                        <div>
+                            <span class="vhcs-council-num">08</span>
+                            <h4>Ohiwei Osawemen</h4>
                         </div>
+                        <span class="vhcs-council-role">Member</span>
                     </div>
                 </div>
             </div>
