@@ -1099,31 +1099,340 @@
         </div>
 
         <!-- Volunteer Contact Popup Modal -->
+        <style>
+            #volunteer-popup .popup-overlay {
+                background: rgba(12, 12, 16, 0.84) !important;
+                opacity: 1 !important;
+            }
+            #volunteer-popup .donate-form-area {
+                max-width: 820px;
+                width: calc(100% - 32px);
+                border-radius: 4px;
+                border: 1px solid #e7e0d6;
+                background: #ffffff;
+                overflow-y: auto;
+                max-height: calc(100vh - 40px);
+                padding: 0;
+                box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+            }
+            .vhcs-vol-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+            }
+            .vhcs-vol-aside {
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 36px 32px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .vhcs-vol-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: #f57134;
+                margin-bottom: 10px;
+            }
+            .vhcs-vol-kicker::before {
+                content: '';
+                width: 24px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-vol-aside h2 {
+                font-family: 'Prata', serif;
+                font-size: 28px;
+                line-height: 1.24;
+                color: #1d1747;
+                margin: 0 0 12px;
+            }
+            .vhcs-vol-aside > div > p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.7;
+                color: #5f5b70;
+                margin: 0 0 22px;
+            }
+            .vhcs-vol-ways {
+                border-top: 1px solid #dfd6c9;
+                padding-top: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .vhcs-vol-way {
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+            }
+            .vhcs-vol-way span {
+                font-family: 'Prata', serif;
+                font-size: 14px;
+                color: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-vol-way strong {
+                display: block;
+                font-family: 'Prata', serif;
+                font-size: 14.5px;
+                font-weight: 400;
+                color: #1d1747;
+                margin-bottom: 2px;
+            }
+            .vhcs-vol-way small {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                color: #6b6685;
+                line-height: 1.45;
+            }
+            .vhcs-vol-main {
+                position: relative;
+                padding: 36px 36px 32px;
+                background: #ffffff;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .vhcs-vol-x {
+                position: absolute;
+                top: 18px;
+                right: 18px;
+                width: 34px;
+                height: 34px;
+                border-radius: 3px;
+                border: 1px solid #e0d7c9;
+                background: #f6f2eb;
+                color: #1d1747;
+                font-size: 15px;
+                line-height: 1;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-vol-x:hover {
+                background: #141418;
+                border-color: #141418;
+                color: #ffffff;
+            }
+            .vhcs-vol-main-kicker {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: #f57134;
+                margin-bottom: 6px;
+                padding-right: 40px;
+            }
+            .vhcs-vol-main h3 {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                line-height: 1.35;
+                color: #1d1747;
+                margin: 0 0 10px;
+                padding-right: 36px;
+            }
+            .vhcs-vol-main > div > p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.7;
+                color: #5f5b70;
+                margin: 0 0 20px;
+            }
+            .vhcs-vol-ledger {
+                border: 1px solid #efe9e1;
+                border-radius: 4px;
+                background: #fcfaf7;
+                overflow: hidden;
+                margin-bottom: 24px;
+            }
+            .vhcs-vol-row {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 13px 16px;
+                border-bottom: 1px solid #efe9e1;
+            }
+            .vhcs-vol-row:last-child {
+                border-bottom: none;
+            }
+            .vhcs-vol-row i {
+                color: #f57134;
+                font-size: 15px;
+                margin-top: 3px;
+                flex-shrink: 0;
+            }
+            .vhcs-vol-row small {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 10.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.2px;
+                color: #8b869e;
+                margin-bottom: 2px;
+            }
+            .vhcs-vol-row a,
+            .vhcs-vol-row span {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                color: #1d1747;
+                text-decoration: none;
+                line-height: 1.5;
+            }
+            .vhcs-vol-row a:hover {
+                color: #f57134;
+            }
+            .vhcs-vol-actions {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .vhcs-vol-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 12px 24px;
+                border-radius: 3px;
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-vol-btn:hover {
+                background: #e05e22;
+                border-color: #e05e22;
+            }
+            .vhcs-vol-close {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 22px;
+                border-radius: 3px;
+                background: transparent;
+                border: 1px solid #dfd6c9;
+                color: #1d1747;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-vol-close:hover {
+                background: #141418;
+                border-color: #141418;
+                color: #ffffff;
+            }
+            @media (max-width: 767px) {
+                .vhcs-vol-grid {
+                    grid-template-columns: 1fr;
+                }
+                .vhcs-vol-aside {
+                    border-right: none;
+                    border-bottom: 1px solid #e7e0d6;
+                    padding: 26px 22px;
+                }
+                .vhcs-vol-aside h2 {
+                    font-size: 24px;
+                }
+                .vhcs-vol-main {
+                    padding: 26px 22px;
+                }
+                .vhcs-vol-main h3 {
+                    font-size: 20px;
+                }
+            }
+        </style>
         <div id="volunteer-popup" class="donate-popup style-two">
             <div class="popup-overlay"></div>
             <div class="donate-form-area">
-                <div class="donate-form-wrapper">
-                    <div class="donate-header">
-                        <h1>Become a Volunteer</h1>
-                        <p class="subtitle">We are excited to have you join our mission!</p>
-                    </div>
-                    <div class="impact-message">
-                        <div class="message-card">
-                            <div class="message-icon"><i class="fa fa-users"></i></div>
-                            <h3>Contact Us to Volunteer</h3>
-                            <p>To become a volunteer, please contact us using the details below. Our team will get in
-                                touch with you as soon as possible!</p>
-                            <div class="contact-info">
-                                <div class="contact-item">
-                                    <i class="flaticon-mail"></i>
-                                    <span>info@vigilantheartsociety.org</span>
+                <div class="vhcs-vol-grid">
+                    <div class="vhcs-vol-aside">
+                        <div>
+                            <span class="vhcs-vol-kicker">Join Our Mission</span>
+                            <h2>Become a Volunteer</h2>
+                            <p>Your time, presence, and skills help our children grow with confidence and warmth at our Lekki home.</p>
+                        </div>
+                        <div class="vhcs-vol-ways">
+                            <div class="vhcs-vol-way">
+                                <span>01</span>
+                                <div>
+                                    <strong>Academic Tutoring</strong>
+                                    <small>Homework support, reading circles &amp; exam prep</small>
                                 </div>
-                                <div class="contact-item">
-                                    <i class="flaticon-phone"></i>
-                                    <span>+234 803 718 3205, +234 805 030 1262</span>
+                            </div>
+                            <div class="vhcs-vol-way">
+                                <span>02</span>
+                                <div>
+                                    <strong>Medical &amp; Caregiving</strong>
+                                    <small>Pediatric check-ups &amp; hands-on childcare</small>
+                                </div>
+                            </div>
+                            <div class="vhcs-vol-way">
+                                <span>03</span>
+                                <div>
+                                    <strong>Weekend Outreach</strong>
+                                    <small>Meals, skills mentoring &amp; community visits</small>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="vhcs-vol-main">
+                        <button type="button" class="vhcs-vol-x close-volunteer" aria-label="Close volunteer modal">&times;</button>
+                        <div>
+                            <span class="vhcs-vol-main-kicker">Get In Touch</span>
+                            <h3>Schedule Your Volunteer Visit</h3>
+                            <p>Reach out to our coordinator by phone or email so we can arrange an orientation that fits your availability.</p>
+                            <div class="vhcs-vol-ledger">
+                                <div class="vhcs-vol-row">
+                                    <i class="flaticon-mail"></i>
+                                    <div>
+                                        <small>Email</small>
+                                        <a href="mailto:info@vigilantheartsociety.org">info@vigilantheartsociety.org</a>
+                                    </div>
+                                </div>
+                                <div class="vhcs-vol-row">
+                                    <i class="flaticon-phone"></i>
+                                    <div>
+                                        <small>Phone</small>
+                                        <span><a href="tel:+2348037183205">+234 803 718 3205</a> &bull; <a href="tel:+2348050301262">+234 805 030 1262</a></span>
+                                    </div>
+                                </div>
+                                <div class="vhcs-vol-row">
+                                    <i class="fa fa-map-marker"></i>
+                                    <div>
+                                        <small>VHCS Home (Lekki, Lagos)</small>
+                                        <span>No 18, Matthew Osawemen Street, Aro Ologo Road, Lekki</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vhcs-vol-actions">
+                            <a href="contact.html" class="vhcs-vol-btn">Send a Message <i class="fa fa-angle-right"></i></a>
+                            <button type="button" class="vhcs-vol-close close-volunteer">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
                     </div>
                     <div class="cta-buttons">
                         <button class="theme-btn btn-style-eight close-volunteer"><span>Close</span></button>
