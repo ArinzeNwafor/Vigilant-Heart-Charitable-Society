@@ -198,7 +198,7 @@
             <div class="sidebar-backdrop"></div>
             <div class="sidebar-content">
                 <div class="hidden-sidebar-close"><span class="flaticon-cross"></span></div>
-                <div class="logo"><a href="#"><img src="images/vhcs-logo.png" alt=""></a></div>
+                <div class="logo"><a href="index.html"><img src="images/vhcs-logo.png" alt=""></a></div>
 
                 <div class="sidebar-inner-content">
 
@@ -250,7 +250,7 @@
                                 <i class="fa fa-users"></i>
                                 <span>Volunteer</span>
                             </a>
-                            <a href="#project" class="action-icon">
+                            <a href="projects.html" class="action-icon">
                                 <i class="fa fa-briefcase"></i>
                                 <span>Projects</span>
                             </a>
@@ -268,7 +268,576 @@
         </section>
 
         <!-- Page Title -->
-        <section class="page-title" style="background-image: url(images/background/bg-3.jpg);">
+        <style>
+            .page-title.page-title--det {
+                background-attachment: scroll !important;
+                background-position: center center !important;
+                background-size: cover !important;
+            }
+            .page-title.page-title--det::before {
+                background-color: transparent !important;
+                background: linear-gradient(180deg, rgba(6, 6, 10, 0.08) 0%, rgba(4, 4, 8, 0.18) 100%) !important;
+            }
+            .page-title.page-title--det h1 {
+                text-shadow: 0 2px 16px rgba(10, 8, 28, 0.6);
+            }
+            .vhcs-det-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.7px;
+                color: #f57134;
+                margin-bottom: 12px;
+            }
+            .vhcs-det-kicker::before {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-det-kicker--center::after {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-det-intro {
+                padding: 88px 0 84px;
+                background: #ffffff;
+            }
+            .vhcs-det-intro h2 {
+                font-family: 'Prata', serif;
+                font-size: 38px;
+                line-height: 1.22;
+                color: #1d1747;
+                margin: 0 0 16px;
+            }
+            .vhcs-det-intro .vhcs-det-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15px;
+                line-height: 1.82;
+                color: #555169;
+                margin: 0 0 20px;
+            }
+            .vhcs-det-list {
+                list-style: none;
+                margin: 0 0 26px;
+                padding: 0;
+                border-top: 1px solid #e7e0d6;
+            }
+            .vhcs-det-list li {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.55;
+                color: #4f4b63;
+                padding: 10px 0 10px 24px;
+                border-bottom: 1px solid #efe9e1;
+                position: relative;
+            }
+            .vhcs-det-list li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 17px;
+                width: 10px;
+                height: 2px;
+                background: #f57134;
+            }
+            .vhcs-det-media {
+                position: relative;
+                padding: 0 18px 18px 0;
+            }
+            .vhcs-det-media--right {
+                padding: 0 0 18px 18px;
+            }
+            .vhcs-det-backdrop {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                right: 0;
+                bottom: 0;
+                background: #f6f2eb;
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                z-index: 0;
+            }
+            .vhcs-det-media--right .vhcs-det-backdrop {
+                left: 0;
+                right: 20px;
+            }
+            .vhcs-det-frame {
+                position: relative;
+                z-index: 1;
+                border-radius: 4px;
+                overflow: hidden;
+                border: 1px solid #e7e0d6;
+                box-shadow: 0 20px 46px rgba(29, 23, 71, 0.12);
+                background: #0e0e10;
+            }
+            .vhcs-det-frame img {
+                width: 100%;
+                height: 410px;
+                object-fit: cover;
+                object-position: center 25%;
+                display: block;
+            }
+            .vhcs-det-caption {
+                position: absolute;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                z-index: 2;
+                background: rgba(12, 12, 14, 0.90);
+                border-left: 3px solid #f57134;
+                border-radius: 3px;
+                padding: 12px 16px;
+            }
+            .vhcs-det-caption span {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #f57134;
+                margin-bottom: 3px;
+            }
+            .vhcs-det-caption p {
+                font-family: 'Prata', serif;
+                font-size: 14.5px;
+                line-height: 1.4;
+                color: #ffffff;
+                margin: 0;
+            }
+            .vhcs-det-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+            }
+            .vhcs-btn-solid,
+            .vhcs-btn-line {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 13px 26px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-btn-solid {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-btn-solid:hover {
+                background: #141418;
+                border-color: #141418;
+            }
+            .vhcs-btn-line {
+                background: transparent;
+                border: 1px solid #1d1747;
+                color: #1d1747 !important;
+            }
+            .vhcs-btn-line:hover {
+                background: #1d1747;
+                color: #ffffff !important;
+            }
+            /* 4-Bay Care Ledger */
+            .vhcs-det-steps {
+                padding: 86px 0;
+                background: #f8f9fa;
+            }
+            .vhcs-det-head {
+                text-align: center;
+                max-width: 640px;
+                margin: 0 auto 44px;
+            }
+            .vhcs-det-head h2 {
+                font-family: 'Prata', serif;
+                font-size: 36px;
+                color: #1d1747;
+                margin: 0;
+            }
+            .vhcs-det-grid4 {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                background: #ffffff;
+                border: 1px solid #e7e0d6;
+                border-top: 3px solid #1d1747;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 16px 42px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-det-bay {
+                padding: 32px 26px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-bay + .vhcs-det-bay {
+                border-left: 1px solid #efe9e1;
+            }
+            .vhcs-det-bay:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-det-bay-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+            .vhcs-det-num {
+                font-family: 'Prata', serif;
+                font-size: 24px;
+                line-height: 1;
+                color: #f57134;
+            }
+            .vhcs-det-icon {
+                font-size: 24px;
+                color: #1d1747;
+                opacity: 0.72;
+            }
+            .vhcs-det-bay h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 8px;
+            }
+            .vhcs-det-bay p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.8px;
+                line-height: 1.68;
+                color: #6b6685;
+                margin: 0;
+            }
+            /* Dark Impact Ledger */
+            .vhcs-det-vision {
+                position: relative;
+                padding: 92px 0;
+                background: url('images/background/bg-6.jpg') center 30% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-det-vision::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(160deg, rgba(16, 13, 42, 0.78) 0%, rgba(22, 18, 56, 0.86) 55%, rgba(12, 10, 32, 0.94) 100%);
+            }
+            .vhcs-det-vision .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-det-ledger {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                background: rgba(15, 12, 38, 0.56);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .vhcs-det-stat {
+                position: relative;
+                padding: 36px 34px 34px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-stat::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 2px;
+                background: #f57134;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.3s ease;
+            }
+            .vhcs-det-stat:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .vhcs-det-stat:hover::before {
+                transform: scaleX(1);
+            }
+            .vhcs-det-stat + .vhcs-det-stat {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .vhcs-det-stat-idx {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 18px;
+            }
+            .vhcs-det-stat .count-box {
+                font-family: 'Prata', serif;
+                font-size: 56px;
+                line-height: 1;
+                color: #ffffff;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: baseline;
+                gap: 3px;
+            }
+            .vhcs-det-stat .count-plus {
+                color: #f57134;
+                font-size: 38px;
+                font-family: 'Rubik', sans-serif;
+                font-weight: 600;
+            }
+            .vhcs-det-stat h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #ffffff;
+                margin: 0 0 6px;
+            }
+            .vhcs-det-stat p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.68);
+                margin: 0;
+            }
+            /* Where Your Gift Goes Split Sheet */
+            .vhcs-det-support {
+                padding: 86px 0;
+                background: #ffffff;
+            }
+            .vhcs-det-sheet {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                background: #ffffff;
+                box-shadow: 0 18px 44px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-det-lead {
+                position: relative;
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 40px 36px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .vhcs-det-wm {
+                position: absolute;
+                right: 18px;
+                bottom: -16px;
+                font-family: 'Prata', serif;
+                font-size: 86px;
+                line-height: 1;
+                color: rgba(29, 23, 71, 0.055);
+                pointer-events: none;
+                user-select: none;
+            }
+            .vhcs-det-lead h2 {
+                position: relative;
+                font-family: 'Prata', serif;
+                font-size: 30px;
+                line-height: 1.25;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-det-lead p {
+                position: relative;
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.75;
+                color: #5f5b70;
+                margin: 0 0 22px;
+            }
+            .vhcs-det-rows {
+                display: flex;
+                flex-direction: column;
+            }
+            .vhcs-det-row {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) auto;
+                gap: 18px;
+                align-items: center;
+                padding: 28px 32px;
+                border-bottom: 1px solid #efe9e1;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-row:last-child {
+                border-bottom: none;
+            }
+            .vhcs-det-row:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-det-row-num {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                color: #f57134;
+                line-height: 1;
+            }
+            .vhcs-det-row h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 5px;
+            }
+            .vhcs-det-row p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.65;
+                color: #6b6685;
+                margin: 0;
+            }
+            .vhcs-det-row-icon {
+                font-size: 28px;
+                color: #1d1747;
+                opacity: 0.7;
+            }
+            /* Charcoal Editorial CTA */
+            .vhcs-cta-editorial {
+                position: relative;
+                padding: 96px 0;
+                background: url('images/resource/image-14.jpg') center 28% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-cta-editorial::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(105deg, rgba(12, 12, 16, 0.90) 0%, rgba(16, 16, 20, 0.78) 55%, rgba(12, 12, 16, 0.88) 100%);
+            }
+            .vhcs-cta-editorial .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-cta-split {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                gap: 44px;
+                align-items: center;
+            }
+            .vhcs-cta-copy h2 {
+                font-family: 'Prata', serif;
+                font-size: 42px;
+                line-height: 1.2;
+                color: #ffffff;
+                margin: 0 0 16px;
+            }
+            .vhcs-cta-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15.5px;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.84);
+                margin: 0;
+                max-width: 560px;
+            }
+            .vhcs-cta-panel {
+                background: rgba(16, 16, 20, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-left: 3px solid #f57134;
+                border-radius: 4px;
+                padding: 32px 34px;
+            }
+            .vhcs-cta-panel-label {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.58);
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-btn-primary,
+            .vhcs-cta-btn-ghost {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 14px 24px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+                flex: 1 1 160px;
+            }
+            .vhcs-cta-btn-primary {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-primary:hover {
+                background: #e05e22;
+                border-color: #e05e22;
+            }
+            .vhcs-cta-btn-ghost {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.34);
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-ghost:hover {
+                background: #ffffff;
+                border-color: #ffffff;
+                color: #141418 !important;
+            }
+            .vhcs-cta-sublink {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease, gap 0.25s ease;
+            }
+            .vhcs-cta-sublink:hover {
+                color: #f57134;
+                gap: 11px;
+            }
+            @media (max-width: 991px) {
+                .vhcs-det-copy { margin-top: 34px; }
+                .vhcs-det-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .vhcs-det-bay:nth-child(3) { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-det-bay:nth-child(4) { border-top: 1px solid #efe9e1; }
+                .vhcs-det-ledger, .vhcs-det-sheet, .vhcs-cta-split { grid-template-columns: 1fr; }
+                .vhcs-det-stat + .vhcs-det-stat { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+                .vhcs-det-lead { border-right: none; border-bottom: 1px solid #e7e0d6; }
+            }
+            @media (max-width: 767px) {
+                .vhcs-det-intro, .vhcs-det-steps, .vhcs-det-vision, .vhcs-det-support, .vhcs-cta-editorial { padding: 64px 0; }
+                .vhcs-det-intro h2, .vhcs-det-head h2 { font-size: 29px; }
+                .vhcs-det-frame img { height: 300px; }
+                .vhcs-det-media, .vhcs-det-media--right { padding: 0 12px 12px 0; }
+                .vhcs-det-grid4 { grid-template-columns: 1fr; }
+                .vhcs-det-bay + .vhcs-det-bay { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-det-row { grid-template-columns: 38px minmax(0, 1fr); padding: 22px; }
+                .vhcs-det-row-icon { display: none; }
+                .vhcs-det-stat .count-box { font-size: 46px; }
+                .vhcs-cta-copy h2 { font-size: 31px; }
+                .vhcs-cta-panel { padding: 26px 22px; }
+            }
+        </style>
+        <section class="page-title page-title--det" style="background-image: url(images/background/bg-3.jpg);">
             <div class="auto-container">
                 <div class="content-box">
                     <h1>VHCS Children's Home</h1>
@@ -280,46 +849,37 @@
                 </div>
             </div>
         </section>
-        <style>
-            .det-label { color:var(--theme-color-two); font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; display:flex; align-items:center; gap:12px; margin-bottom:14px; font-family:'Rubik',sans-serif; }
-            .det-label::before { content:''; display:inline-block; width:35px; height:2px; background:var(--theme-color-two); flex-shrink:0; }
-            .det-checklist { list-style:none; padding:0; margin:22px 0 28px; }
-            .det-checklist li { font-family:'Rubik',sans-serif; font-size:15px; color:#555; padding:7px 0 7px 28px; position:relative; border-bottom:1px solid #f0f0f0; }
-            .det-checklist li:last-child { border-bottom:none; }
-            .det-checklist li::before { content:'\f00c'; font-family:'FontAwesome'; position:absolute; left:0; color:var(--theme-color-two); font-size:13px; top:9px; }
-            .det-checklist li strong { color:#1d1747; font-weight:600; }
-            .det-btn-primary { display:inline-block; padding:14px 38px; background:var(--theme-color-two); color:#fff!important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid var(--theme-color-two); transition:background 0.3s,border-color 0.3s; text-decoration:none; line-height:24px; }
-            .det-btn-primary:hover { background:#1d1747; border-color:#1d1747; color:#fff!important; }
-            .det-btn-outline { display:inline-block; padding:14px 38px; background:transparent; color:#1d1747!important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid #1d1747; transition:background 0.3s,color 0.3s; text-decoration:none; line-height:24px; }
-            .det-btn-outline:hover { background:#1d1747; color:#fff!important; }
-            .det-care-card { background:#fff; border-radius:12px; padding:32px 24px; border-top:3px solid var(--theme-color-two); box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all 0.3s ease; height:100%; text-align:center; }
-            .det-care-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(0,0,0,0.11); }
-            .det-care-card .card-icon { font-size:50px; color:var(--theme-color-two); display:block; margin-bottom:18px; }
-            .det-care-card h4 { font-family:'Prata',serif; font-size:18px; color:#1d1747; margin-bottom:10px; }
-            .det-care-card p { font-family:'Rubik',sans-serif; font-size:14px; color:#666; line-height:1.8; margin:0; }
-        </style>
 
-        <!-- ── Hero ── -->
-        <section style="padding: 90px 0; background: #fff;">
+        <!-- Hero Overview -->
+        <section class="vhcs-det-intro">
             <div class="auto-container">
                 <div class="row align-items-center">
-                    <div class="col-lg-6 mb-5 mb-lg-0">
-                        <img src="images/resource/vhcs_home.png" alt="VHCS Children's Home in Lekki, Lagos" style="border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.1); width:100%; display:block;">
+                    <div class="col-lg-6">
+                        <div class="vhcs-det-media">
+                            <div class="vhcs-det-backdrop" aria-hidden="true"></div>
+                            <div class="vhcs-det-frame">
+                                <img src="images/resource/vhcs_home.png" alt="VHCS Children's Home building in Lekki, Lagos" style="object-position: center 45%;">
+                                <div class="vhcs-det-caption">
+                                    <span>Lekki Residential Home</span>
+                                    <p>A safe, loving family-style home in Lagos since 2007</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-lg-6">
-                        <div style="padding-left: 45px;">
-                            <div class="det-label">Child Welfare</div>
-                            <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:34px; margin-bottom:16px;">VHCS Children's Home</h2>
-                            <p style="font-family:'Rubik',sans-serif; font-size:15px; color:#666; line-height:1.9; margin-bottom:0;">The VHCS Children's Home is the heart of everything we do. Every day, we provide a safe, loving home for children who have been orphaned, abandoned, or born into extreme poverty — ensuring they are never alone and never forgotten. Our caregivers, mentors and volunteers surround each child with the warmth of family life: nutritious meals, healthcare, schooling and the emotional support they need to heal, grow and dream again.</p>
-                            <ul class="det-checklist">
-                                <li>Safe and loving home environment</li>
-                                <li>Three balanced nutritious meals daily</li>
-                                <li>Routine healthcare and immunisations</li>
-                                <li>Quality schooling and mentorship</li>
+                        <div class="vhcs-det-copy pl-lg-4">
+                            <span class="vhcs-det-kicker">Child Welfare</span>
+                            <h2>VHCS Children's Home</h2>
+                            <p>The VHCS Children's Home is the heart of everything we do. Every day, we provide a safe, loving home for children who have been orphaned, abandoned, or born into extreme poverty &mdash; ensuring they are never alone and never forgotten. Our caregivers, mentors, and volunteers surround each child with the warmth of family life: nutritious meals, healthcare, schooling, and emotional support to heal, grow, and dream again.</p>
+                            <ul class="vhcs-det-list">
+                                <li>Safe and loving family-style home environment</li>
+                                <li>Three balanced nutritious meals prepared daily</li>
+                                <li>Routine pediatric healthcare and immunisations</li>
+                                <li>Quality schooling and personal mentorship</li>
                             </ul>
-                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                                <a href="#" class="det-btn-primary donate-box-btn">Donate Now</a>
-                                <a href="#" class="det-btn-outline volunteer-btn">Volunteer</a>
+                            <div class="vhcs-det-actions">
+                                <a href="#" class="vhcs-btn-solid donate-box-btn">Donate Now</a>
+                                <a href="#" class="vhcs-btn-line volunteer-btn">Volunteer</a>
                             </div>
                         </div>
                     </div>
@@ -327,128 +887,141 @@
             </div>
         </section>
 
-        <!-- ── How We Care ── -->
-        <section style="padding: 90px 0; background: #f8f9fa;">
+        <!-- How We Care -->
+        <section class="vhcs-det-steps">
             <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 50px;">
-                    <span class="subtitle">Holistic Care</span>
+                <div class="vhcs-det-head">
+                    <span class="vhcs-det-kicker vhcs-det-kicker--center">Holistic Care</span>
                     <h2>How We Care for Every Child</h2>
                 </div>
-                <div class="row">
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-shield"></span>
-                            <h4>Safe Shelter</h4>
-                            <p>A secure home where every child feels protected, valued and free to simply be a child.</p>
+                <div class="vhcs-det-grid4">
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">01</span>
+                            <span class="vhcs-det-icon flaticon-shield"></span>
                         </div>
+                        <h4>Safe Shelter</h4>
+                        <p>A secure home where every child feels protected, valued, and free to simply be a child.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-fruit"></span>
-                            <h4>Nutritious Meals</h4>
-                            <p>Three balanced meals every day, giving growing bodies and minds the fuel they need to flourish.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">02</span>
+                            <span class="vhcs-det-icon flaticon-fruit"></span>
                         </div>
+                        <h4>Nutritious Meals</h4>
+                        <p>Three balanced meals every day, giving growing bodies and minds the fuel they need to flourish.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-heart"></span>
-                            <h4>Healthcare Access</h4>
-                            <p>Routine check-ups, immunisations and prompt medical care so every child grows up healthy and strong.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">03</span>
+                            <span class="vhcs-det-icon flaticon-heart"></span>
                         </div>
+                        <h4>Healthcare Access</h4>
+                        <p>Routine check-ups, immunisations, and prompt medical care so every child grows up healthy and strong.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-book"></span>
-                            <h4>Education &amp; Play</h4>
-                            <p>Schooling, mentorship and recreation that nurture curious minds and joyful, confident spirits.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">04</span>
+                            <span class="vhcs-det-icon flaticon-book"></span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── Impact Stats ── -->
-        <section class="funfact-section" style="background-image: url(images/background/bg-6.jpg); background-size: cover; background-position: center; position:relative; padding: 100px 0;">
-            <div style="position:absolute; inset:0; background:rgba(29,23,71,0.75);"></div>
-            <div class="auto-container" style="position:relative; z-index:2;">
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="80">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Children Housed</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="150">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Lives Impacted</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="5">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Community Partners</h4>
-                        </div>
+                        <h4>Education &amp; Play</h4>
+                        <p>Schooling, mentorship, and recreation that nurture curious minds and joyful, confident spirits.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ── What Your Support Provides ── -->
-        <section style="padding: 100px 0; background: #fff;">
+        <!-- Impact Stats -->
+        <section class="vhcs-det-vision">
             <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 50px;">
-                    <span class="subtitle">Your Impact</span>
-                    <h2>What Your Support Provides</h2>
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-shield"></span>
-                            <h4>Safe Accommodation</h4>
-                            <p>Maintains the warm, secure home that gives each child a solid foundation for the future.</p>
+                <div class="vhcs-det-ledger">
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">01 / IN RESIDENCE</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="80">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Children Housed</h4>
+                        <p>Provided with daily shelter, meals, schooling, and attentive care.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-fruit"></span>
-                            <h4>Nutrition &amp; Healthcare</h4>
-                            <p>Covers daily meals, routine medical check-ups and emergency treatment when needed.</p>
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">02 / DIRECT IMPACT</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="150">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Lives Impacted</h4>
+                        <p>Supported through residential refuge and ongoing child welfare programs.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-book"></span>
-                            <h4>Schooling &amp; Mentorship</h4>
-                            <p>Funds quality education, school supplies and the caring mentors who guide each child's path.</p>
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">03 / STEADY SUPPORT</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="5">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Community Partners</h4>
+                        <p>Dedicated organisations, clinics, and sponsors standing beside the home.</p>
                     </div>
-                </div>
-                <div class="text-center mt-5" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                    <a href="#" class="det-btn-primary donate-box-btn">Donate Now</a>
-                    <a href="sponsor.html" class="det-btn-outline">Sponsor a Child</a>
                 </div>
             </div>
         </section>
 
-        <!-- ── CTA Banner ── -->
-        <section style="position: relative; padding: 120px 0; overflow: hidden;">
-            <div style="position: absolute; inset: 0; background: url('images/resource/image-14.jpg') center/cover no-repeat;"></div>
-            <div style="position: absolute; inset: 0; background: rgba(29, 23, 71, 0.82);"></div>
-            <div class="auto-container" style="position: relative; z-index: 2;">
-                <div class="text-center">
-                    <span class="subtitle" style="color: var(--theme-color-two); font-family:'Rubik',sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:2px; display:inline-block; font-weight:600;">Give a Child a Home</span>
-                    <h2 style="font-family:'Prata',serif; color:#fff; font-size:42px; margin: 14px 0 18px; line-height:1.3;">Give a Child a Loving Home</h2>
-                    <p style="font-family:'Rubik',sans-serif; color:rgba(255,255,255,0.85); font-size:17px; margin-bottom:40px; max-width:580px; margin-left:auto; margin-right:auto; line-height:1.8;">Whether you donate, sponsor a child or volunteer your time, you help write a brighter story for a child who needs you most.</p>
-                    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-                        <a href="#" class="det-btn-primary donate-box-btn">Donate Now</a>
-                        <a href="#" class="volunteer-btn" style="display:inline-block; padding:14px 38px; background:transparent; color:#fff !important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid rgba(255,255,255,0.6); transition:all 0.3s ease; text-decoration:none; line-height:24px;">Volunteer With Us</a>
+        <!-- What Your Support Provides -->
+        <section class="vhcs-det-support">
+            <div class="auto-container">
+                <div class="vhcs-det-sheet">
+                    <div class="vhcs-det-lead">
+                        <span class="vhcs-det-wm" aria-hidden="true">03</span>
+                        <span class="vhcs-det-kicker">Your Impact</span>
+                        <h2>What Your Support Provides</h2>
+                        <p>Every donation directly strengthens the home environment, kitchen, clinic visits, and classrooms our children depend on each day.</p>
+                        <div class="vhcs-det-actions">
+                            <a href="sponsor.html" class="vhcs-btn-line">Sponsor a Child <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="vhcs-det-rows">
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">01</span>
+                            <div>
+                                <h4>Safe Accommodation</h4>
+                                <p>Maintains clean dormitories, study spaces, power, and safe facilities for every resident child.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-shield"></span>
+                        </div>
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">02</span>
+                            <div>
+                                <h4>Nutrition &amp; Healthcare</h4>
+                                <p>Covers fresh groceries, daily meal preparation, routine check-ups, and emergency medical care.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-fruit"></span>
+                        </div>
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">03</span>
+                            <div>
+                                <h4>Schooling &amp; Mentorship</h4>
+                                <p>Funds school tuition, uniforms, books, and caring mentors who walk beside each child.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-book"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="vhcs-cta-editorial">
+            <div class="auto-container">
+                <div class="vhcs-cta-split">
+                    <div class="vhcs-cta-copy">
+                        <span class="vhcs-det-kicker">Give a Child a Home</span>
+                        <h2>Give a Child a Loving Home</h2>
+                        <p>Whether you donate, sponsor a child, or volunteer your time, you help write a brighter story for a child who needs you most.</p>
+                    </div>
+                    <div class="vhcs-cta-panel">
+                        <span class="vhcs-cta-panel-label">Support VHCS Home</span>
+                        <div class="vhcs-cta-actions">
+                            <a href="#" class="vhcs-cta-btn-primary donate-box-btn">Donate Now</a>
+                            <a href="#" class="vhcs-cta-btn-ghost volunteer-btn">Volunteer With Us</a>
+                        </div>
+                        <a href="sponsor.html" class="vhcs-cta-sublink">Explore Child Sponsorship <i class="fa fa-angle-right"></i></a>
                     </div>
                 </div>
             </div>

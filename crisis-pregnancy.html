@@ -198,7 +198,7 @@
             <div class="sidebar-backdrop"></div>
             <div class="sidebar-content">
                 <div class="hidden-sidebar-close"><span class="flaticon-cross"></span></div>
-                <div class="logo"><a href="#"><img src="images/vhcs-logo.png" alt=""></a></div>
+                <div class="logo"><a href="index.html"><img src="images/vhcs-logo.png" alt=""></a></div>
 
                 <div class="sidebar-inner-content">
 
@@ -250,7 +250,7 @@
                                 <i class="fa fa-users"></i>
                                 <span>Volunteer</span>
                             </a>
-                            <a href="#project" class="action-icon">
+                            <a href="projects.html" class="action-icon">
                                 <i class="fa fa-briefcase"></i>
                                 <span>Projects</span>
                             </a>
@@ -268,7 +268,576 @@
         </section>
 
         <!-- Page Title -->
-        <section class="page-title" style="background-image: url(images/background/bg-3.jpg);">
+        <style>
+            .page-title.page-title--det {
+                background-attachment: scroll !important;
+                background-position: center center !important;
+                background-size: cover !important;
+            }
+            .page-title.page-title--det::before {
+                background-color: transparent !important;
+                background: linear-gradient(180deg, rgba(6, 6, 10, 0.08) 0%, rgba(4, 4, 8, 0.18) 100%) !important;
+            }
+            .page-title.page-title--det h1 {
+                text-shadow: 0 2px 16px rgba(10, 8, 28, 0.6);
+            }
+            .vhcs-det-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.7px;
+                color: #f57134;
+                margin-bottom: 12px;
+            }
+            .vhcs-det-kicker::before {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-det-kicker--center::after {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-det-intro {
+                padding: 88px 0 84px;
+                background: #ffffff;
+            }
+            .vhcs-det-intro h2 {
+                font-family: 'Prata', serif;
+                font-size: 38px;
+                line-height: 1.22;
+                color: #1d1747;
+                margin: 0 0 16px;
+            }
+            .vhcs-det-intro .vhcs-det-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15px;
+                line-height: 1.82;
+                color: #555169;
+                margin: 0 0 20px;
+            }
+            .vhcs-det-list {
+                list-style: none;
+                margin: 0 0 26px;
+                padding: 0;
+                border-top: 1px solid #e7e0d6;
+            }
+            .vhcs-det-list li {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.55;
+                color: #4f4b63;
+                padding: 10px 0 10px 24px;
+                border-bottom: 1px solid #efe9e1;
+                position: relative;
+            }
+            .vhcs-det-list li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 17px;
+                width: 10px;
+                height: 2px;
+                background: #f57134;
+            }
+            .vhcs-det-media {
+                position: relative;
+                padding: 0 18px 18px 0;
+            }
+            .vhcs-det-media--right {
+                padding: 0 0 18px 18px;
+            }
+            .vhcs-det-backdrop {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                right: 0;
+                bottom: 0;
+                background: #f6f2eb;
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                z-index: 0;
+            }
+            .vhcs-det-media--right .vhcs-det-backdrop {
+                left: 0;
+                right: 20px;
+            }
+            .vhcs-det-frame {
+                position: relative;
+                z-index: 1;
+                border-radius: 4px;
+                overflow: hidden;
+                border: 1px solid #e7e0d6;
+                box-shadow: 0 20px 46px rgba(29, 23, 71, 0.12);
+                background: #0e0e10;
+            }
+            .vhcs-det-frame img {
+                width: 100%;
+                height: 410px;
+                object-fit: cover;
+                object-position: center 25%;
+                display: block;
+            }
+            .vhcs-det-caption {
+                position: absolute;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                z-index: 2;
+                background: rgba(12, 12, 14, 0.90);
+                border-left: 3px solid #f57134;
+                border-radius: 3px;
+                padding: 12px 16px;
+            }
+            .vhcs-det-caption span {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #f57134;
+                margin-bottom: 3px;
+            }
+            .vhcs-det-caption p {
+                font-family: 'Prata', serif;
+                font-size: 14.5px;
+                line-height: 1.4;
+                color: #ffffff;
+                margin: 0;
+            }
+            .vhcs-det-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+            }
+            .vhcs-btn-solid,
+            .vhcs-btn-line {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 13px 26px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-btn-solid {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-btn-solid:hover {
+                background: #141418;
+                border-color: #141418;
+            }
+            .vhcs-btn-line {
+                background: transparent;
+                border: 1px solid #1d1747;
+                color: #1d1747 !important;
+            }
+            .vhcs-btn-line:hover {
+                background: #1d1747;
+                color: #ffffff !important;
+            }
+            /* 4-Bay Care Ledger */
+            .vhcs-det-steps {
+                padding: 86px 0;
+                background: #f8f9fa;
+            }
+            .vhcs-det-head {
+                text-align: center;
+                max-width: 640px;
+                margin: 0 auto 44px;
+            }
+            .vhcs-det-head h2 {
+                font-family: 'Prata', serif;
+                font-size: 36px;
+                color: #1d1747;
+                margin: 0;
+            }
+            .vhcs-det-grid4 {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                background: #ffffff;
+                border: 1px solid #e7e0d6;
+                border-top: 3px solid #1d1747;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 16px 42px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-det-bay {
+                padding: 32px 26px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-bay + .vhcs-det-bay {
+                border-left: 1px solid #efe9e1;
+            }
+            .vhcs-det-bay:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-det-bay-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+            .vhcs-det-num {
+                font-family: 'Prata', serif;
+                font-size: 24px;
+                line-height: 1;
+                color: #f57134;
+            }
+            .vhcs-det-icon {
+                font-size: 24px;
+                color: #1d1747;
+                opacity: 0.72;
+            }
+            .vhcs-det-bay h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 8px;
+            }
+            .vhcs-det-bay p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.8px;
+                line-height: 1.68;
+                color: #6b6685;
+                margin: 0;
+            }
+            /* Dark Impact Ledger */
+            .vhcs-det-vision {
+                position: relative;
+                padding: 92px 0;
+                background: url('images/background/bg-6.jpg') center 30% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-det-vision::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(160deg, rgba(16, 13, 42, 0.78) 0%, rgba(22, 18, 56, 0.86) 55%, rgba(12, 10, 32, 0.94) 100%);
+            }
+            .vhcs-det-vision .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-det-ledger {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                background: rgba(15, 12, 38, 0.56);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .vhcs-det-stat {
+                position: relative;
+                padding: 36px 34px 34px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-stat::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 2px;
+                background: #f57134;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.3s ease;
+            }
+            .vhcs-det-stat:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .vhcs-det-stat:hover::before {
+                transform: scaleX(1);
+            }
+            .vhcs-det-stat + .vhcs-det-stat {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .vhcs-det-stat-idx {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 18px;
+            }
+            .vhcs-det-stat .count-box {
+                font-family: 'Prata', serif;
+                font-size: 56px;
+                line-height: 1;
+                color: #ffffff;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: baseline;
+                gap: 3px;
+            }
+            .vhcs-det-stat .count-plus {
+                color: #f57134;
+                font-size: 38px;
+                font-family: 'Rubik', sans-serif;
+                font-weight: 600;
+            }
+            .vhcs-det-stat h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #ffffff;
+                margin: 0 0 6px;
+            }
+            .vhcs-det-stat p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.68);
+                margin: 0;
+            }
+            /* Where Your Gift Goes Split Sheet */
+            .vhcs-det-support {
+                padding: 86px 0;
+                background: #ffffff;
+            }
+            .vhcs-det-sheet {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                background: #ffffff;
+                box-shadow: 0 18px 44px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-det-lead {
+                position: relative;
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 40px 36px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .vhcs-det-wm {
+                position: absolute;
+                right: 18px;
+                bottom: -16px;
+                font-family: 'Prata', serif;
+                font-size: 86px;
+                line-height: 1;
+                color: rgba(29, 23, 71, 0.055);
+                pointer-events: none;
+                user-select: none;
+            }
+            .vhcs-det-lead h2 {
+                position: relative;
+                font-family: 'Prata', serif;
+                font-size: 30px;
+                line-height: 1.25;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-det-lead p {
+                position: relative;
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.75;
+                color: #5f5b70;
+                margin: 0 0 22px;
+            }
+            .vhcs-det-rows {
+                display: flex;
+                flex-direction: column;
+            }
+            .vhcs-det-row {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) auto;
+                gap: 18px;
+                align-items: center;
+                padding: 28px 32px;
+                border-bottom: 1px solid #efe9e1;
+                transition: background 0.25s ease;
+            }
+            .vhcs-det-row:last-child {
+                border-bottom: none;
+            }
+            .vhcs-det-row:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-det-row-num {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                color: #f57134;
+                line-height: 1;
+            }
+            .vhcs-det-row h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 5px;
+            }
+            .vhcs-det-row p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.65;
+                color: #6b6685;
+                margin: 0;
+            }
+            .vhcs-det-row-icon {
+                font-size: 28px;
+                color: #1d1747;
+                opacity: 0.7;
+            }
+            /* Charcoal Editorial CTA */
+            .vhcs-cta-editorial {
+                position: relative;
+                padding: 96px 0;
+                background: url('images/resource/image-14.jpg') center 28% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-cta-editorial::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(105deg, rgba(12, 12, 16, 0.90) 0%, rgba(16, 16, 20, 0.78) 55%, rgba(12, 12, 16, 0.88) 100%);
+            }
+            .vhcs-cta-editorial .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-cta-split {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                gap: 44px;
+                align-items: center;
+            }
+            .vhcs-cta-copy h2 {
+                font-family: 'Prata', serif;
+                font-size: 42px;
+                line-height: 1.2;
+                color: #ffffff;
+                margin: 0 0 16px;
+            }
+            .vhcs-cta-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15.5px;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.84);
+                margin: 0;
+                max-width: 560px;
+            }
+            .vhcs-cta-panel {
+                background: rgba(16, 16, 20, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-left: 3px solid #f57134;
+                border-radius: 4px;
+                padding: 32px 34px;
+            }
+            .vhcs-cta-panel-label {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.58);
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-btn-primary,
+            .vhcs-cta-btn-ghost {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 14px 24px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+                flex: 1 1 160px;
+            }
+            .vhcs-cta-btn-primary {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-primary:hover {
+                background: #e05e22;
+                border-color: #e05e22;
+            }
+            .vhcs-cta-btn-ghost {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.34);
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-ghost:hover {
+                background: #ffffff;
+                border-color: #ffffff;
+                color: #141418 !important;
+            }
+            .vhcs-cta-sublink {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease, gap 0.25s ease;
+            }
+            .vhcs-cta-sublink:hover {
+                color: #f57134;
+                gap: 11px;
+            }
+            @media (max-width: 991px) {
+                .vhcs-det-copy { margin-top: 34px; }
+                .vhcs-det-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .vhcs-det-bay:nth-child(3) { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-det-bay:nth-child(4) { border-top: 1px solid #efe9e1; }
+                .vhcs-det-ledger, .vhcs-det-sheet, .vhcs-cta-split { grid-template-columns: 1fr; }
+                .vhcs-det-stat + .vhcs-det-stat { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+                .vhcs-det-lead { border-right: none; border-bottom: 1px solid #e7e0d6; }
+            }
+            @media (max-width: 767px) {
+                .vhcs-det-intro, .vhcs-det-steps, .vhcs-det-vision, .vhcs-det-support, .vhcs-cta-editorial { padding: 64px 0; }
+                .vhcs-det-intro h2, .vhcs-det-head h2 { font-size: 29px; }
+                .vhcs-det-frame img { height: 300px; }
+                .vhcs-det-media, .vhcs-det-media--right { padding: 0 12px 12px 0; }
+                .vhcs-det-grid4 { grid-template-columns: 1fr; }
+                .vhcs-det-bay + .vhcs-det-bay { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-det-row { grid-template-columns: 38px minmax(0, 1fr); padding: 22px; }
+                .vhcs-det-row-icon { display: none; }
+                .vhcs-det-stat .count-box { font-size: 46px; }
+                .vhcs-cta-copy h2 { font-size: 31px; }
+                .vhcs-cta-panel { padding: 26px 22px; }
+            }
+        </style>
+        <section class="page-title page-title--det" style="background-image: url(images/background/bg-3.jpg);">
             <div class="auto-container">
                 <div class="content-box">
                     <h1>Youth Crisis Pregnancy</h1>
@@ -280,175 +849,179 @@
                 </div>
             </div>
         </section>
-        <style>
-            .det-label { color:var(--theme-color-two); font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; display:flex; align-items:center; gap:12px; margin-bottom:14px; font-family:'Rubik',sans-serif; }
-            .det-label::before { content:''; display:inline-block; width:35px; height:2px; background:var(--theme-color-two); flex-shrink:0; }
-            .det-checklist { list-style:none; padding:0; margin:22px 0 28px; }
-            .det-checklist li { font-family:'Rubik',sans-serif; font-size:15px; color:#555; padding:7px 0 7px 28px; position:relative; border-bottom:1px solid #f0f0f0; }
-            .det-checklist li:last-child { border-bottom:none; }
-            .det-checklist li::before { content:'\f00c'; font-family:'FontAwesome'; position:absolute; left:0; color:var(--theme-color-two); font-size:13px; top:9px; }
-            .det-checklist li strong { color:#1d1747; font-weight:600; }
-            .det-btn-primary { display:inline-block; padding:14px 38px; background:var(--theme-color-two); color:#fff!important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid var(--theme-color-two); transition:background 0.3s,border-color 0.3s; text-decoration:none; line-height:24px; }
-            .det-btn-primary:hover { background:#1d1747; border-color:#1d1747; color:#fff!important; }
-            .det-btn-outline { display:inline-block; padding:14px 38px; background:transparent; color:#1d1747!important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid #1d1747; transition:background 0.3s,color 0.3s; text-decoration:none; line-height:24px; }
-            .det-btn-outline:hover { background:#1d1747; color:#fff!important; }
-            .det-care-card { background:#fff; border-radius:12px; padding:32px 24px; border-top:3px solid var(--theme-color-two); box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all 0.3s ease; height:100%; text-align:center; }
-            .det-care-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(0,0,0,0.11); }
-            .det-care-card .card-icon { font-size:50px; color:var(--theme-color-two); display:block; margin-bottom:18px; }
-            .det-care-card h4 { font-family:'Prata',serif; font-size:18px; color:#1d1747; margin-bottom:10px; }
-            .det-care-card p { font-family:'Rubik',sans-serif; font-size:14px; color:#666; line-height:1.8; margin:0; }
-        </style>
 
-        <!-- ── Hero ── -->
-        <section style="padding: 90px 0; background: #fff;">
+        <!-- Hero Overview -->
+        <section class="vhcs-det-intro">
             <div class="auto-container">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
-                        <div style="padding-right: 45px;">
-                            <div class="det-label">Crisis Support</div>
-                            <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:34px; margin-bottom:16px;">Youth Crisis Pregnancy</h2>
-                            <p style="font-family:'Rubik',sans-serif; font-size:15px; color:#666; line-height:1.9; margin-bottom:0;">In Nigeria, thousands of young women face crisis pregnancies with little or no support — often abandoned by family and community at the very moment they need it most. VHCS exists so that no young woman walks that road alone. Through this program, we offer safe temporary housing, prenatal and postnatal care, professional counselling and practical skills training — protecting both mother and baby, and empowering each woman toward independence and confidence.</p>
-                            <ul class="det-checklist">
-                                <li>Safe, dignified temporary housing</li>
-                                <li>Prenatal and postnatal medical care</li>
-                                <li>Professional counselling and mentorship</li>
-                                <li>Vocational skills training for independence</li>
+                        <div class="vhcs-det-copy pr-lg-4">
+                            <span class="vhcs-det-kicker">Crisis Support</span>
+                            <h2>Youth Crisis Pregnancy</h2>
+                            <p>In Nigeria, thousands of young women face crisis pregnancies with little or no support &mdash; often abandoned by family and community at the very moment they need care most. VHCS exists so no young woman walks that road alone. We offer safe temporary housing, prenatal and postnatal care, professional counselling, and practical skills training &mdash; protecting both mother and baby toward independence.</p>
+                            <ul class="vhcs-det-list">
+                                <li>Safe, dignified temporary residential housing</li>
+                                <li>Supervised prenatal, delivery, and postnatal medical care</li>
+                                <li>Confidential counselling and emotional mentorship</li>
+                                <li>Vocational skills training for long-term independence</li>
                             </ul>
-                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                                <a href="#" class="det-btn-primary donate-box-btn">Help a Young Mother</a>
-                                <a href="#" class="det-btn-outline volunteer-btn">Volunteer</a>
+                            <div class="vhcs-det-actions">
+                                <a href="#" class="vhcs-btn-solid donate-box-btn">Help a Young Mother</a>
+                                <a href="#" class="vhcs-btn-line volunteer-btn">Volunteer</a>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6 mb-5 mb-lg-0">
-                        <img src="images/resource/young-depressed-adult-home.jpg" alt="Youth Crisis Pregnancy Support" style="border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.1); width:100%; display:block;">
+                    <div class="col-lg-6 mt-5 mt-lg-0">
+                        <div class="vhcs-det-media vhcs-det-media--right">
+                            <div class="vhcs-det-backdrop" aria-hidden="true"></div>
+                            <div class="vhcs-det-frame">
+                                <img src="images/resource/young-depressed-adult-home.jpg" alt="Youth Crisis Pregnancy Support at VHCS">
+                                <div class="vhcs-det-caption">
+                                    <span>Maternal &amp; Infant Refuge</span>
+                                    <p>Safe care, medical attention &amp; fresh starts for young mothers</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ── How We Support ── -->
-        <section style="padding: 90px 0; background: #f8f9fa;">
+        <!-- How We Support -->
+        <section class="vhcs-det-steps">
             <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 50px;">
-                    <span class="subtitle">Compassionate Care</span>
+                <div class="vhcs-det-head">
+                    <span class="vhcs-det-kicker vhcs-det-kicker--center">Compassionate Care</span>
                     <h2>How We Support Mothers &amp; Their Babies</h2>
                 </div>
-                <div class="row">
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-shield"></span>
-                            <h4>Safe Housing</h4>
-                            <p>A secure, dignified home where young mothers and their babies are welcomed without judgment.</p>
+                <div class="vhcs-det-grid4">
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">01</span>
+                            <span class="vhcs-det-icon flaticon-shield"></span>
                         </div>
+                        <h4>Safe Housing</h4>
+                        <p>A secure, dignified refuge where young mothers and their newborns are welcomed without judgment.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-heart"></span>
-                            <h4>Prenatal &amp; Postnatal Care</h4>
-                            <p>Medical care and check-ups before and after delivery, protecting the health of both mother and child.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">02</span>
+                            <span class="vhcs-det-icon flaticon-heart"></span>
                         </div>
+                        <h4>Prenatal &amp; Postnatal Care</h4>
+                        <p>Supervised medical care and check-ups before and after delivery, protecting mother and baby.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-eye"></span>
-                            <h4>Counselling &amp; Mentoring</h4>
-                            <p>Professional counselling and loving mentorship to help young mothers heal, cope and look ahead with hope.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">03</span>
+                            <span class="vhcs-det-icon flaticon-eye"></span>
                         </div>
+                        <h4>Counselling &amp; Mentoring</h4>
+                        <p>Compassionate counselling and mentorship helping young mothers heal and rebuild confidence.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-book"></span>
-                            <h4>Skills Training</h4>
-                            <p>Vocational and life-skills training that empowers young mothers toward independence and self-sufficiency.</p>
+                    <div class="vhcs-det-bay">
+                        <div class="vhcs-det-bay-top">
+                            <span class="vhcs-det-num">04</span>
+                            <span class="vhcs-det-icon flaticon-book"></span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── Impact Stats ── -->
-        <section class="funfact-section" style="background-image: url(images/background/bg-6.jpg); background-size: cover; background-position: center; position:relative; padding: 100px 0;">
-            <div style="position:absolute; inset:0; background:rgba(29,23,71,0.75);"></div>
-            <div class="auto-container" style="position:relative; z-index:2;">
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="40">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Mothers Supported</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="35">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Babies Delivered Safely</h4>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="1250">0</span>+
-                            </div>
-                            <h4 style="color:#fff;">Lives Impacted Since 2007</h4>
-                        </div>
+                        <h4>Skills Training</h4>
+                        <p>Vocational and life-skills preparation empowering each mother toward sustainable independence.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ── What Your Support Provides ── -->
-        <section style="padding: 100px 0; background: #fff;">
+        <!-- Impact Stats -->
+        <section class="vhcs-det-vision">
             <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 50px;">
-                    <span class="subtitle">Your Impact</span>
-                    <h2>What Your Support Provides</h2>
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-shield"></span>
-                            <h4>Temporary Housing</h4>
-                            <p>Maintains a safe, peaceful place for young mothers and their newborns to stay and recover.</p>
+                <div class="vhcs-det-ledger">
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">01 / MATERNAL CARE</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="40">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Mothers Supported</h4>
+                        <p>Provided with safe housing, medical guidance, and skills training.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-heart"></span>
-                            <h4>Medical &amp; Counselling Care</h4>
-                            <p>Covers prenatal and postnatal treatment plus emotional and psychological support.</p>
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">02 / SAFE ARRIVALS</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="35">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Babies Delivered Safely</h4>
+                        <p>Supported with proper antenatal supervision and newborn care.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="det-care-card">
-                            <span class="card-icon flaticon-book"></span>
-                            <h4>Skills &amp; Independence</h4>
-                            <p>Funds vocational training that empowers each mother to provide for herself and her child.</p>
+                    <div class="vhcs-det-stat">
+                        <span class="vhcs-det-stat-idx">03 / SINCE 2007</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="1250">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Lives Impacted</h4>
+                        <p>Touched across VHCS residential, outreach, and family support work.</p>
                     </div>
-                </div>
-                <div class="text-center mt-5" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                    <a href="#" class="det-btn-primary donate-box-btn">Help a Young Mother</a>
-                    <a href="sponsor.html" class="det-btn-outline">Sponsor a Child</a>
                 </div>
             </div>
         </section>
 
-        <!-- ── CTA Banner ── -->
-        <section style="position: relative; padding: 120px 0; overflow: hidden;">
-            <div style="position: absolute; inset: 0; background: url('images/resource/image-14.jpg') center/cover no-repeat;"></div>
-            <div style="position: absolute; inset: 0; background: rgba(29, 23, 71, 0.82);"></div>
-            <div class="auto-container" style="position: relative; z-index: 2;">
-                <div class="text-center">
-                    <span class="subtitle" style="color: var(--theme-color-two); font-family:'Rubik',sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:2px; display:inline-block; font-weight:600;">Stand With Her</span>
-                    <h2 style="font-family:'Prata',serif; color:#fff; font-size:42px; margin: 14px 0 18px; line-height:1.3;">Stand Beside a Young Mother</h2>
-                    <p style="font-family:'Rubik',sans-serif; color:rgba(255,255,255,0.85); font-size:17px; margin-bottom:40px; max-width:580px; margin-left:auto; margin-right:auto; line-height:1.8;">Your kindness gives a young mother the courage to carry on — and gives her child the safest possible start in life.</p>
-                    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-                        <a href="#" class="det-btn-primary donate-box-btn">Help a Young Mother</a>
-                        <a href="#" class="volunteer-btn" style="display:inline-block; padding:14px 38px; background:transparent; color:#fff !important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid rgba(255,255,255,0.6); transition:all 0.3s ease; text-decoration:none; line-height:24px;">Volunteer With Us</a>
+        <!-- What Your Support Provides -->
+        <section class="vhcs-det-support">
+            <div class="auto-container">
+                <div class="vhcs-det-sheet">
+                    <div class="vhcs-det-lead">
+                        <span class="vhcs-det-wm" aria-hidden="true">03</span>
+                        <span class="vhcs-det-kicker">Your Impact</span>
+                        <h2>What Your Support Provides</h2>
+                        <p>Your generosity sustains temporary shelter, clinical maternity visits, and practical livelihood training for mothers starting anew.</p>
+                        <div class="vhcs-det-actions">
+                            <a href="projects.html" class="vhcs-btn-line">All VHCS Projects <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="vhcs-det-rows">
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">01</span>
+                            <div>
+                                <h4>Temporary Housing</h4>
+                                <p>Maintains a safe, peaceful shelter for young mothers and newborns to stay and recover.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-shield"></span>
+                        </div>
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">02</span>
+                            <div>
+                                <h4>Medical &amp; Counselling Care</h4>
+                                <p>Covers prenatal and postnatal treatment alongside emotional and trauma-informed counselling.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-heart"></span>
+                        </div>
+                        <div class="vhcs-det-row">
+                            <span class="vhcs-det-row-num">03</span>
+                            <div>
+                                <h4>Skills &amp; Independence</h4>
+                                <p>Funds vocational training empowering each mother to care confidently for herself and her child.</p>
+                            </div>
+                            <span class="vhcs-det-row-icon flaticon-book"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="vhcs-cta-editorial">
+            <div class="auto-container">
+                <div class="vhcs-cta-split">
+                    <div class="vhcs-cta-copy">
+                        <span class="vhcs-det-kicker">Stand With Her</span>
+                        <h2>Stand Beside a Young Mother</h2>
+                        <p>Your kindness gives a young mother the courage to carry on &mdash; and gives her child the safest possible start in life.</p>
+                    </div>
+                    <div class="vhcs-cta-panel">
+                        <span class="vhcs-cta-panel-label">Ways to Help</span>
+                        <div class="vhcs-cta-actions">
+                            <a href="#" class="vhcs-cta-btn-primary donate-box-btn">Help a Young Mother</a>
+                            <a href="#" class="vhcs-cta-btn-ghost volunteer-btn">Volunteer With Us</a>
+                        </div>
+                        <a href="sponsor.html" class="vhcs-cta-sublink">Sponsor a Child's Education <i class="fa fa-angle-right"></i></a>
                     </div>
                 </div>
             </div>
