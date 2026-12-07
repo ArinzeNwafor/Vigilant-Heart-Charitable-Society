@@ -3714,22 +3714,6 @@
                     });
                 }
 
-                // Volunteer button functionality
-                const volunteerBtn = document.querySelector('.volunteer-btn');
-                if (volunteerBtn) {
-                    volunteerBtn.addEventListener('click', function () {
-                        // Close donate modal
-                        const donatePopup = document.getElementById('donate-popup');
-                        if (donatePopup) {
-                            donatePopup.classList.remove('popup-visible');
-                            document.querySelector('.popup-overlay').style.display = 'none';
-                        }
-
-                        // Scroll to volunteer section or show volunteer modal
-                        showNotification('Thank you for your interest in volunteering! We\'ll contact you soon.', 'info');
-                    });
-                }
-
                 // Enhanced close functionality
                 const closeBtn = document.querySelector('.close-donate');
                 const overlay = document.querySelector('.popup-overlay');

@@ -117,8 +117,8 @@
                                         <i class="flaticon-menu"></i>
                                     </button>
                                 </div>
-                                <div class="link-btn volunteer-btn">
-                                    <a href="#" class="theme-btn btn-style-four"><span>Sponsorship</span></a>
+                                <div class="link-btn">
+                                    <a href="sponsor.html" class="theme-btn btn-style-four"><span>Sponsorship</span></a>
                                 </div>
                             </div>
                         </div>
@@ -4683,22 +4683,6 @@
                             navigator.clipboard.writeText(window.location.href);
                             showNotification('Link copied to clipboard!', 'success');
                         }
-                    });
-                }
-
-                // Volunteer button functionality
-                const volunteerBtn = document.querySelector('.volunteer-btn');
-                if (volunteerBtn) {
-                    volunteerBtn.addEventListener('click', function () {
-                        // Close donate modal
-                        const donatePopup = document.getElementById('donate-popup');
-                        if (donatePopup) {
-                            donatePopup.classList.remove('popup-visible');
-                            document.querySelector('.popup-overlay').style.display = 'none';
-                        }
-
-                        // Scroll to volunteer section or show volunteer modal
-                        showNotification('Thank you for your interest in volunteering! We\'ll contact you soon.', 'info');
                     });
                 }
 
