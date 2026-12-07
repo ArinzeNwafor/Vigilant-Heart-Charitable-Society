@@ -268,7 +268,21 @@
         </section>
 
         <!-- Page Title -->
-        <section class="page-title" style="background-image: url(images/background/bg-3.jpg);">
+        <style>
+            .page-title.page-title--projects {
+                background-attachment: scroll !important;
+                background-position: center center !important;
+                background-size: cover !important;
+            }
+            .page-title.page-title--projects::before {
+                background-color: transparent !important;
+                background: linear-gradient(180deg, rgba(6, 6, 10, 0.08) 0%, rgba(4, 4, 8, 0.18) 100%) !important;
+            }
+            .page-title.page-title--projects h1 {
+                text-shadow: 0 2px 16px rgba(10, 8, 28, 0.6);
+            }
+        </style>
+        <section class="page-title page-title--projects" style="background-image: url(images/background/bg-3.jpg);">
             <div class="auto-container">
                 <div class="content-box">
                     <h1>Our Projects</h1>
@@ -281,354 +295,390 @@
         </section>
 
         <style>
-            /* ── Project Page Custom Styles ── */
-
-            /* Stat counters — warm, inline, not boxy */
-            .proj-stats-row {
-                display: flex;
-                flex-wrap: wrap;
-                border-top: 1px solid #e8e8e8;
-                margin-top: 40px;
-                padding-top: 35px;
-            }
-            .proj-stats-row .stat-item {
-                flex: 1 1 45%;
-                padding: 0 20px 25px 0;
-            }
-            .proj-stats-row .stat-item .num {
-                display: block;
-                font-family: 'Prata', serif;
-                font-size: 38px;
-                color: var(--theme-color-two);
-                line-height: 1;
-                margin-bottom: 6px;
-            }
-            .proj-stats-row .stat-item .desc {
-                font-family: 'Rubik', sans-serif;
-                font-size: 14px;
-                color: #888;
-            }
-
-            /* Section label consistent with about.html */
-            .proj-label {
-                color: var(--theme-color-two);
-                font-size: 13px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1.5px;
-                display: flex;
+            /* ── Projects Page Editorial Styles ── */
+            .vhcs-proj-kicker {
+                display: inline-flex;
                 align-items: center;
-                gap: 12px;
-                margin-bottom: 14px;
+                gap: 10px;
                 font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.7px;
+                color: #f57134;
+                margin-bottom: 12px;
             }
-            .proj-label::before {
+            .vhcs-proj-kicker::before {
                 content: '';
-                display: inline-block;
-                width: 35px;
+                width: 28px;
                 height: 2px;
-                background: var(--theme-color-two);
+                background: #f57134;
                 flex-shrink: 0;
             }
-
-            /* Checklist replacing pills */
-            .proj-checklist {
-                list-style: none;
-                padding: 0;
-                margin: 22px 0 28px;
+            .vhcs-proj-intro {
+                padding: 88px 0 82px;
+                background: #ffffff;
             }
-            .proj-checklist li {
+            .vhcs-proj-intro h2 {
+                font-family: 'Prata', serif;
+                font-size: 40px;
+                line-height: 1.2;
+                color: #1d1747;
+                margin: 0 0 18px;
+            }
+            .vhcs-proj-intro p.vhcs-proj-lead {
                 font-family: 'Rubik', sans-serif;
-                font-size: 15px;
-                color: #555;
-                padding: 7px 0 7px 28px;
-                position: relative;
-                border-bottom: 1px solid #f0f0f0;
+                font-size: 15.5px;
+                line-height: 1.82;
+                color: #555169;
+                margin: 0 0 24px;
             }
-            .proj-checklist li:last-child { border-bottom: none; }
-            .proj-checklist li::before {
-                content: '\f00c';
-                font-family: 'FontAwesome';
+            .vhcs-proj-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 22px;
+                padding-top: 18px;
+                border-top: 1px solid #e7e0d6;
+            }
+            .vhcs-proj-nav a {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #1d1747;
+                text-decoration: none;
+                border-bottom: 1.5px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease;
+            }
+            .vhcs-proj-nav a:hover {
+                color: #f57134;
+            }
+            .vhcs-proj-media {
+                position: relative;
+                padding: 0 0 18px 18px;
+            }
+            .vhcs-proj-backdrop {
                 position: absolute;
                 left: 0;
-                color: var(--theme-color-two);
-                font-size: 13px;
-                top: 9px;
+                bottom: 0;
+                top: 20px;
+                right: 20px;
+                background: #f6f2eb;
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                z-index: 0;
             }
-            .proj-checklist li strong { color: #1d1747; font-weight: 600; }
-
-            /* Image wrap */
-            .proj-img-wrap {
+            .vhcs-proj-frame {
                 position: relative;
-                border-radius: 12px;
+                z-index: 1;
+                border-radius: 4px;
                 overflow: hidden;
-                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                border: 1px solid #e7e0d6;
+                box-shadow: 0 20px 46px rgba(29, 23, 71, 0.12);
+                background: #0e0e10;
             }
-            .proj-img-wrap img { width: 100%; display: block; }
-
-            /* Service cards */
-            .proj-service-card {
-                background: #fff;
-                border-radius: 12px;
-                padding: 38px 30px 32px;
-                border-top: 3px solid var(--theme-color-two);
-                box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-                transition: all 0.3s ease;
-                height: 100%;
-                text-align: center;
-            }
-            .proj-service-card:hover {
-                transform: translateY(-6px);
-                box-shadow: 0 14px 36px rgba(0,0,0,0.11);
-            }
-            .proj-service-card .sc-icon {
-                font-size: 52px;
-                color: var(--theme-color-two);
-                margin-bottom: 20px;
+            .vhcs-proj-frame img {
+                width: 100%;
+                height: 390px;
+                object-fit: cover;
+                object-position: center 20%;
                 display: block;
             }
-            .proj-service-card h4 {
+            .vhcs-proj-caption {
+                position: absolute;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                z-index: 2;
+                background: rgba(12, 12, 14, 0.90);
+                border-left: 3px solid #f57134;
+                border-radius: 3px;
+                padding: 12px 16px;
+            }
+            .vhcs-proj-caption span {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #f57134;
+                margin-bottom: 3px;
+            }
+            .vhcs-proj-caption p {
+                font-family: 'Prata', serif;
+                font-size: 14.5px;
+                line-height: 1.4;
+                color: #ffffff;
+                margin: 0;
+            }
+            .vhcs-proj-stats {
+                margin-top: 54px;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                background: #ffffff;
+                border: 1px solid #e7e0d6;
+                border-top: 3px solid #1d1747;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 14px 36px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-proj-stat {
+                padding: 26px 24px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-proj-stat + .vhcs-proj-stat {
+                border-left: 1px solid #efe9e1;
+            }
+            .vhcs-proj-stat:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-proj-stat strong {
+                display: block;
+                font-family: 'Prata', serif;
+                font-size: 36px;
+                line-height: 1;
+                color: #1d1747;
+                margin-bottom: 6px;
+            }
+            .vhcs-proj-stat strong em {
+                font-style: normal;
+                color: #f57134;
+            }
+            .vhcs-proj-stat span {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                color: #6b6685;
+            }
+            .vhcs-prog-section {
+                padding: 86px 0;
+            }
+            .vhcs-prog-card {
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+                background: #ffffff;
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 18px 46px rgba(29, 23, 71, 0.06);
+            }
+            .vhcs-prog-card--reverse {
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr);
+            }
+            .vhcs-prog-photo {
+                position: relative;
+                min-height: 410px;
+                background: #0e0e10;
+                overflow: hidden;
+            }
+            .vhcs-prog-photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+                display: block;
+            }
+            .vhcs-prog-body {
+                padding: 42px 44px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                background: #ffffff;
+            }
+            .vhcs-prog-body--cream {
+                background: #f6f2eb;
+            }
+            .vhcs-prog-body h2 {
+                font-family: 'Prata', serif;
+                font-size: 32px;
+                line-height: 1.25;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-prog-body p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.8;
+                color: #555169;
+                margin: 0 0 20px;
+            }
+            .vhcs-prog-list {
+                list-style: none;
+                margin: 0 0 26px;
+                padding: 0;
+                border-top: 1px solid #e7e0d6;
+            }
+            .vhcs-prog-list li {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.55;
+                color: #4f4b63;
+                padding: 10px 0 10px 24px;
+                border-bottom: 1px solid #efe9e1;
+                position: relative;
+            }
+            .vhcs-prog-body--cream .vhcs-prog-list li {
+                border-bottom-color: #e4dccf;
+            }
+            .vhcs-prog-list li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 17px;
+                width: 10px;
+                height: 2px;
+                background: #f57134;
+            }
+            .vhcs-prog-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+            }
+            .vhcs-btn-solid,
+            .vhcs-btn-line {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 12px 24px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-btn-solid {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-btn-solid:hover {
+                background: #141418;
+                border-color: #141418;
+            }
+            .vhcs-btn-line {
+                background: transparent;
+                border: 1px solid #1d1747;
+                color: #1d1747 !important;
+            }
+            .vhcs-btn-line:hover {
+                background: #1d1747;
+                color: #ffffff !important;
+            }
+            .vhcs-serve-section {
+                padding: 86px 0;
+                background: #ffffff;
+            }
+            .vhcs-serve-sheet {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                background: #ffffff;
+                box-shadow: 0 18px 44px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-serve-lead {
+                position: relative;
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 40px 36px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .vhcs-serve-wm {
+                position: absolute;
+                right: 18px;
+                bottom: -16px;
+                font-family: 'Prata', serif;
+                font-size: 86px;
+                line-height: 1;
+                color: rgba(29, 23, 71, 0.055);
+                pointer-events: none;
+                user-select: none;
+            }
+            .vhcs-serve-lead h2 {
+                position: relative;
+                font-family: 'Prata', serif;
+                font-size: 30px;
+                line-height: 1.25;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-serve-lead p {
+                position: relative;
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.75;
+                color: #5f5b70;
+                margin: 0;
+            }
+            .vhcs-serve-rows {
+                display: flex;
+                flex-direction: column;
+            }
+            .vhcs-serve-row {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) auto;
+                gap: 18px;
+                align-items: center;
+                padding: 28px 32px;
+                border-bottom: 1px solid #efe9e1;
+                transition: background 0.25s ease;
+            }
+            .vhcs-serve-row:last-child {
+                border-bottom: none;
+            }
+            .vhcs-serve-row:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-serve-num {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                color: #f57134;
+                line-height: 1;
+            }
+            .vhcs-serve-row h4 {
                 font-family: 'Prata', serif;
                 font-size: 19px;
                 color: #1d1747;
-                margin-bottom: 12px;
+                margin: 0 0 5px;
             }
-            .proj-service-card p {
+            .vhcs-serve-row p {
                 font-family: 'Rubik', sans-serif;
-                font-size: 15px;
-                color: #666;
-                line-height: 1.8;
-                margin: 0 0 20px;
+                font-size: 13.8px;
+                line-height: 1.65;
+                color: #6b6685;
+                margin: 0;
             }
-            .proj-service-card a.sc-link {
+            .vhcs-serve-link {
                 display: inline-flex;
                 align-items: center;
                 gap: 7px;
-                color: var(--theme-color-two);
                 font-family: 'Rubik', sans-serif;
                 font-size: 13px;
                 font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
+                color: #1d1747;
                 text-decoration: none;
-                transition: gap 0.2s ease;
+                border-bottom: 1.5px solid #f57134;
+                padding-bottom: 2px;
+                white-space: nowrap;
+                transition: color 0.25s ease, gap 0.25s ease;
             }
-            .proj-service-card a.sc-link:hover { gap: 12px; }
-
-            /* Orange filled CTA button — no white hover */
-            .proj-btn-primary {
-                display: inline-block;
-                padding: 14px 38px;
-                background: var(--theme-color-two);
-                color: #fff !important;
-                font-family: 'Rubik', sans-serif;
-                font-size: 13px;
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                border-radius: 29px;
-                border: 2px solid var(--theme-color-two);
-                transition: background 0.3s ease, border-color 0.3s ease;
-                text-decoration: none;
-                line-height: 24px;
+            .vhcs-serve-link:hover {
+                color: #f57134;
+                gap: 10px;
             }
-            .proj-btn-primary:hover {
-                background: #1d1747;
-                border-color: #1d1747;
-                color: #fff !important;
-            }
-            /* Outlined pill button — same shape, transparent fill */
-            .proj-btn-outline {
-                display: inline-block;
-                padding: 14px 38px;
-                background: transparent;
-                color: #1d1747 !important;
-                font-family: 'Rubik', sans-serif;
-                font-size: 13px;
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                border-radius: 29px;
-                border: 2px solid #1d1747;
-                transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-                text-decoration: none;
-                line-height: 24px;
-            }
-            .proj-btn-outline:hover {
-                background: #1d1747;
-                color: #fff !important;
-            }
-        </style>
-
-        <!-- ── Intro / Stats ── -->
-        <section style="padding: 90px 0 80px; background: #fff;">
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 mb-5 mb-lg-0">
-                        <div class="proj-label">Our Initiatives</div>
-                        <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:38px; line-height:1.25; margin-bottom:20px;">Transforming Lives<br>Through Action</h2>
-                        <p style="font-family:'Rubik',sans-serif; font-size:16px; color:#666; line-height:1.9; margin-bottom:0;">Vigilant Heart Charitable Society runs community-driven projects that uplift vulnerable children and families across Lagos, Nigeria. From education sponsorship to crisis support, every initiative is rooted in compassion, dignity, and lasting change.</p>
-                        <div class="proj-stats-row">
-                            <div class="stat-item">
-                                <span class="num">80+</span>
-                                <span class="desc">Children in Care</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="num">1,250+</span>
-                                <span class="desc">Lives Impacted</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="num">40+</span>
-                                <span class="desc">Mothers Supported</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="num">320+</span>
-                                <span class="desc">Youth Trained</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="proj-img-wrap">
-                            <img src="images/resource/SaveClip.App_770302166_18551058640078913_1411942468548330301_n.jpg" alt="VHCS Youth Empowerment and Outreach">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── Sponsor a Child ── -->
-        <section id="sponsor-a-child" style="padding: 100px 0; background: #f8f9fa;">
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 mb-5 mb-lg-0">
-                        <div class="proj-img-wrap">
-                            <img src="images/resource/sponosor-a-child.jpg" alt="Sponsor a Child">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div style="padding-left: 45px;">
-                            <div class="proj-label">Sponsorship Program</div>
-                            <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:32px; margin-bottom:16px;">Sponsor a Child</h2>
-                            <p style="font-family:'Rubik',sans-serif; font-size:15px; color:#666; line-height:1.9; margin-bottom:0;">Our flagship program gives orphaned and underprivileged children access to quality education — covering school fees, textbooks, uniforms, nutritious meals, healthcare and warm mentorship. Your sponsorship becomes a permanent part of a child's story.</p>
-                            <ul class="proj-checklist">
-                                <li><strong>80+</strong> children currently enrolled in the program</li>
-                                <li><strong>320+</strong> youth trained through skills development</li>
-                                <li><strong>1,250+</strong> total lives impacted since inception</li>
-                                <li>Full academic support from primary to secondary school</li>
-                            </ul>
-                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                                <a href="sponsor.html" class="proj-btn-primary">Become a Sponsor</a>
-                                <a href="#" class="proj-btn-outline volunteer-btn">Volunteer</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── VHCS Children's Home ── -->
-        <section id="child-welfare" style="padding: 100px 0; background: #fff;">
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 order-lg-2 mb-5 mb-lg-0">
-                        <div class="proj-img-wrap">
-                            <img src="images/resource/vhcs_home.png" alt="VHCS Children's Home in Lekki, Lagos">
-                        </div>
-                    </div>
-                    <div class="col-lg-6 order-lg-1">
-                        <div style="padding-right: 45px;">
-                            <div class="proj-label">Child Welfare</div>
-                            <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:32px; margin-bottom:16px;">VHCS Children's Home</h2>
-                            <p style="font-family:'Rubik',sans-serif; font-size:15px; color:#666; line-height:1.9; margin-bottom:0;">VHCS provides safe shelter, nutritious meals, healthcare access, and emotional support to children who have been orphaned, abandoned, or living in extreme poverty. Every child deserves a nurturing home — and we are committed to providing just that.</p>
-                            <ul class="proj-checklist">
-                                <li><strong>80+</strong> children currently housed and cared for</li>
-                                <li><strong>150+</strong> lives directly impacted by this initiative</li>
-                                <li><strong>5</strong> active community partners and volunteers</li>
-                                <li>Holistic development: education, health &amp; recreation</li>
-                            </ul>
-                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                                <a href="child-welfare.html" class="proj-btn-outline">Learn More</a>
-                                <a href="#" class="proj-btn-primary donate-box-btn">Donate Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── Youth Crisis Pregnancy ── -->
-        <section id="crisis-pregnancy" style="padding: 100px 0; background: #f8f9fa;">
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 mb-5 mb-lg-0">
-                        <div class="proj-img-wrap">
-                            <img src="images/resource/young-depressed-adult-home.jpg" alt="Youth Crisis Pregnancy">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div style="padding-left: 45px;">
-                            <div class="proj-label">Crisis Support</div>
-                            <h2 style="font-family:'Prata',serif; color:#1d1747; font-size:32px; margin-bottom:16px;">Youth Crisis Pregnancy</h2>
-                            <p style="font-family:'Rubik',sans-serif; font-size:15px; color:#666; line-height:1.9; margin-bottom:0;">VHCS provides critical support to vulnerable young mothers and their babies — offering safe temporary housing, prenatal and postnatal care, counselling, and skills training. No young woman should face pregnancy alone, and no child should begin life without proper care.</p>
-                            <ul class="proj-checklist">
-                                <li><strong>40+</strong> young mothers supported through the program</li>
-                                <li><strong>35+</strong> babies delivered safely with medical support</li>
-                                <li>Ongoing counselling and emotional support services</li>
-                                <li>Vocational skills training for post-pregnancy independence</li>
-                            </ul>
-                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                                <a href="crisis-pregnancy.html" class="proj-btn-outline">Learn More</a>
-                                <a href="#" class="proj-btn-primary donate-box-btn">Help a Young Mother</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── More Ways We Serve ── -->
-        <section style="padding: 100px 0; background: #fff;">
-            <div class="auto-container">
-                <div class="sec-title text-center" style="margin-bottom: 55px;">
-                    <span class="subtitle">How We Serve</span>
-                    <h2>More Ways We Make a Difference</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="proj-service-card">
-                            <span class="sc-icon flaticon-book"></span>
-                            <h4>Education Support</h4>
-                            <p>Quality learning opportunities — school fees, books, uniforms and mentorship — for underprivileged children across Lagos.</p>
-                            <a href="sponsor.html" class="sc-link">Learn More <i class="fa fa-long-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="proj-service-card">
-                            <span class="sc-icon flaticon-heart"></span>
-                            <h4>Health &amp; Nutrition</h4>
-                            <p>Essential healthcare and daily nutritious meals to promote strong physical and mental development in every child under our care.</p>
-                            <a href="#" class="sc-link donate-box-btn">Support Us <i class="fa fa-long-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="proj-service-card">
-                            <span class="sc-icon flaticon-world"></span>
-                            <h4>Community Outreach</h4>
-                            <p>Grassroots outreach programs engaging local families, providing holistic support and connecting them to vital community resources.</p>
-                            <a href="#" class="sc-link volunteer-btn">Get Involved <i class="fa fa-long-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── Our Partners ── -->
-        <style>
-            .vhcs-partners { padding: 85px 0 80px; background: #f8f9fa; overflow: hidden; }
-            .vhcs-partners .sec-title { margin-bottom: 40px; }
+            .vhcs-partners { padding: 82px 0 78px; background: #f8f9fa; overflow: hidden; }
+            .vhcs-partners .sec-title { margin-bottom: 38px; }
             .vhcs-partners .sec-title h1 { font-family: 'Prata', serif; font-size: 40px; color: #1d1747; margin: 0 0 12px; }
             .vhcs-partners .sec-title .text { color: #6b6685; }
-            .vhcs-thanks { margin: 30px 0 8px; color: #6b6685; font-size: 15px; }
+            .vhcs-thanks { margin: 28px 0 8px; color: #6b6685; font-size: 15px; }
             .vhcs-partner-link { color: #f57134; font-size: 15px; font-weight: 700; text-decoration: none; }
             .vhcs-partner-link:hover { color: #1d1747; }
             .vhcs-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
@@ -637,16 +687,322 @@
             @keyframes vhcs-marquee { to { transform: translateX(-50%); } }
             .vhcs-partner-img { height: 60px; width: auto; max-width: 170px; object-fit: contain; margin-right: 56px; flex-shrink: 0; border-radius: 4px; -webkit-filter: grayscale(100%) contrast(1.05); filter: grayscale(100%) contrast(1.05); opacity: 0.65; transition: filter .3s ease, opacity .3s ease, transform .3s ease; }
             .vhcs-partner-img:hover { -webkit-filter: grayscale(100%) contrast(1.1); filter: grayscale(100%) contrast(1.1); opacity: 0.92; transform: scale(1.05); }
+            .vhcs-cta-editorial {
+                position: relative;
+                padding: 96px 0;
+                background: url('images/resource/image-14.jpg') center 28% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-cta-editorial::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(105deg, rgba(12, 12, 16, 0.90) 0%, rgba(16, 16, 20, 0.78) 55%, rgba(12, 12, 16, 0.88) 100%);
+            }
+            .vhcs-cta-editorial .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-cta-split {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                gap: 44px;
+                align-items: center;
+            }
+            .vhcs-cta-copy h2 {
+                font-family: 'Prata', serif;
+                font-size: 42px;
+                line-height: 1.2;
+                color: #ffffff;
+                margin: 0 0 16px;
+            }
+            .vhcs-cta-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15.5px;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.84);
+                margin: 0;
+                max-width: 560px;
+            }
+            .vhcs-cta-panel {
+                background: rgba(16, 16, 20, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-left: 3px solid #f57134;
+                border-radius: 4px;
+                padding: 32px 34px;
+            }
+            .vhcs-cta-panel-label {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.58);
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-btn-primary,
+            .vhcs-cta-btn-ghost {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 14px 24px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+                flex: 1 1 160px;
+            }
+            .vhcs-cta-btn-primary {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-primary:hover {
+                background: #e05e22;
+                border-color: #e05e22;
+            }
+            .vhcs-cta-btn-ghost {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.34);
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-ghost:hover {
+                background: #ffffff;
+                border-color: #ffffff;
+                color: #141418 !important;
+            }
+            .vhcs-cta-sublink {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease, gap 0.25s ease;
+            }
+            .vhcs-cta-sublink:hover {
+                color: #f57134;
+                gap: 11px;
+            }
+            @media (max-width: 991px) {
+                .vhcs-proj-media { margin-top: 34px; }
+                .vhcs-proj-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .vhcs-proj-stat:nth-child(3) { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-proj-stat:nth-child(4) { border-top: 1px solid #efe9e1; }
+                .vhcs-prog-card, .vhcs-prog-card--reverse, .vhcs-serve-sheet, .vhcs-cta-split {
+                    grid-template-columns: 1fr;
+                }
+                .vhcs-prog-photo { min-height: 280px; max-height: 360px; }
+                .vhcs-prog-card--reverse .vhcs-prog-photo { order: -1; }
+                .vhcs-serve-lead { border-right: none; border-bottom: 1px solid #e7e0d6; }
+            }
             @media (max-width: 767px) {
+                .vhcs-proj-intro, .vhcs-prog-section, .vhcs-serve-section, .vhcs-cta-editorial { padding: 64px 0; }
+                .vhcs-proj-intro h2 { font-size: 30px; }
+                .vhcs-proj-frame img { height: 300px; }
+                .vhcs-proj-media { padding: 0 0 12px 12px; }
+                .vhcs-proj-backdrop { top: 14px; right: 14px; }
+                .vhcs-prog-body { padding: 28px 22px; }
+                .vhcs-prog-body h2 { font-size: 26px; }
+                .vhcs-serve-row { grid-template-columns: 1fr; gap: 10px; padding: 22px; }
                 .vhcs-partners { padding: 60px 0 55px; }
                 .vhcs-partners .sec-title h1 { font-size: 29px; }
                 .vhcs-partner-img { height: 46px; max-width: 135px; margin-right: 36px; }
                 .vhcs-marquee-track { animation-duration: 22s; }
+                .vhcs-cta-copy h2 { font-size: 31px; }
+                .vhcs-cta-panel { padding: 26px 22px; }
+            }
+            @media (max-width: 575px) {
+                .vhcs-proj-stats { grid-template-columns: 1fr; }
+                .vhcs-proj-stat + .vhcs-proj-stat { border-left: none; border-top: 1px solid #efe9e1; }
             }
             @media (prefers-reduced-motion: reduce) {
                 .vhcs-marquee-track { animation: none; }
             }
         </style>
+
+        <!-- Intro / Initiatives & Impact Strip -->
+        <section class="vhcs-proj-intro">
+            <div class="auto-container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 pr-lg-4">
+                        <span class="vhcs-proj-kicker">Our Initiatives</span>
+                        <h2>Transforming Lives Through Action</h2>
+                        <p class="vhcs-proj-lead">Vigilant Heart Charitable Society runs focused residential, educational, and maternal-care initiatives across Lagos, Nigeria. Every program is designed around dignity, continuity, and real human accountability.</p>
+                        <div class="vhcs-proj-nav">
+                            <a href="#sponsor-a-child">01 &bull; Sponsor a Child</a>
+                            <a href="#child-welfare">02 &bull; Children's Home</a>
+                            <a href="#crisis-pregnancy">03 &bull; Crisis Pregnancy Care</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="vhcs-proj-media">
+                            <div class="vhcs-proj-backdrop" aria-hidden="true"></div>
+                            <div class="vhcs-proj-frame">
+                                <img src="images/resource/SaveClip.App_770302166_18551058640078913_1411942468548330301_n.jpg" alt="VHCS Youth Empowerment and Leadership Outreach">
+                                <div class="vhcs-proj-caption">
+                                    <span>Youth Empowerment</span>
+                                    <p>Mentorship, life skills &amp; leadership workshops</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vhcs-proj-stats">
+                    <div class="vhcs-proj-stat">
+                        <strong>80<em>+</em></strong>
+                        <span>Children Currently in Care</span>
+                    </div>
+                    <div class="vhcs-proj-stat">
+                        <strong>320<em>+</em></strong>
+                        <span>Youth Trained in Life Skills</span>
+                    </div>
+                    <div class="vhcs-proj-stat">
+                        <strong>40<em>+</em></strong>
+                        <span>Young Mothers Supported</span>
+                    </div>
+                    <div class="vhcs-proj-stat">
+                        <strong>1,250<em>+</em></strong>
+                        <span>Total Lives Impacted Since 2007</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01: Sponsor a Child -->
+        <section id="sponsor-a-child" class="vhcs-prog-section" style="background: #f8f9fa;">
+            <div class="auto-container">
+                <div class="vhcs-prog-card">
+                    <div class="vhcs-prog-photo">
+                        <img src="images/resource/sponosor-a-child.jpg" alt="Sponsor a Child Education Program at VHCS" loading="lazy" decoding="async">
+                    </div>
+                    <div class="vhcs-prog-body">
+                        <span class="vhcs-proj-kicker">01 &bull; Sponsorship Program</span>
+                        <h2>Sponsor a Child</h2>
+                        <p>Our flagship education program ensures orphaned and underprivileged children stay in school without interruption &mdash; combining classroom support with daily nutrition and caring mentorship.</p>
+                        <ul class="vhcs-prog-list">
+                            <li>Tuition and school levies across primary and secondary levels</li>
+                            <li>Textbooks, school uniforms, and stationery supplies</li>
+                            <li>Daily nutritious meals and preventive medical care</li>
+                            <li>Guidance and academic mentoring through graduation</li>
+                        </ul>
+                        <div class="vhcs-prog-actions">
+                            <a href="sponsor.html" class="vhcs-btn-solid">Become a Sponsor <i class="fa fa-angle-right"></i></a>
+                            <a href="#" class="vhcs-btn-line volunteer-btn">Volunteer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02: VHCS Children's Home -->
+        <section id="child-welfare" class="vhcs-prog-section" style="background: #ffffff;">
+            <div class="auto-container">
+                <div class="vhcs-prog-card vhcs-prog-card--reverse">
+                    <div class="vhcs-prog-body vhcs-prog-body--cream">
+                        <span class="vhcs-proj-kicker">02 &bull; Residential Care</span>
+                        <h2>VHCS Children's Home</h2>
+                        <p>At our Lekki home, orphaned and abandoned children are welcomed into a warm, family-centered household built on stability, safety, and round-the-clock caregiver dedication.</p>
+                        <ul class="vhcs-prog-list">
+                            <li>Safe dormitories, study spaces, and clean water systems</li>
+                            <li>Balanced daily meals prepared for growing toddlers and teens</li>
+                            <li>Routine pediatric screenings and responsive medical care</li>
+                            <li>Recreation, arts, sports, and community celebration days</li>
+                        </ul>
+                        <div class="vhcs-prog-actions">
+                            <a href="#" class="vhcs-btn-solid donate-box-btn">Donate Now</a>
+                            <a href="child-welfare.html" class="vhcs-btn-line">Explore the Home <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="vhcs-prog-photo">
+                        <img src="images/resource/vhcs_home.png" alt="VHCS Children's Home building in Lekki, Lagos" style="object-position: center 45%;" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Youth Crisis Pregnancy -->
+        <section id="crisis-pregnancy" class="vhcs-prog-section" style="background: #f8f9fa;">
+            <div class="auto-container">
+                <div class="vhcs-prog-card">
+                    <div class="vhcs-prog-photo">
+                        <img src="images/resource/young-depressed-adult-home.jpg" alt="Youth Crisis Pregnancy Support at VHCS" loading="lazy" decoding="async">
+                    </div>
+                    <div class="vhcs-prog-body">
+                        <span class="vhcs-proj-kicker">03 &bull; Maternal &amp; Infant Refuge</span>
+                        <h2>Youth Crisis Pregnancy</h2>
+                        <p>No young mother should face pregnancy alone or in danger. We walk alongside vulnerable mothers from prenatal care through safe delivery, counselling, and pathways back to independence.</p>
+                        <ul class="vhcs-prog-list">
+                            <li>Confidential residential refuge during pregnancy and early infancy</li>
+                            <li>Supervised antenatal clinics, safe hospital delivery, and postnatal care</li>
+                            <li>Trauma-informed emotional counselling and family support</li>
+                            <li>Vocational and livelihood training for long-term self-reliance</li>
+                        </ul>
+                        <div class="vhcs-prog-actions">
+                            <a href="#" class="vhcs-btn-solid donate-box-btn">Help a Young Mother</a>
+                            <a href="crisis-pregnancy.html" class="vhcs-btn-line">Learn More <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- More Ways We Serve -->
+        <section class="vhcs-serve-section">
+            <div class="auto-container">
+                <div class="vhcs-serve-sheet">
+                    <div class="vhcs-serve-lead">
+                        <span class="vhcs-serve-wm" aria-hidden="true">03</span>
+                        <span class="vhcs-proj-kicker">How We Serve</span>
+                        <h2>Daily Pillars of Support</h2>
+                        <p>Behind every residential milestone are ongoing support systems sustaining children inside our Lekki home and families across neighboring communities.</p>
+                    </div>
+                    <div class="vhcs-serve-rows">
+                        <div class="vhcs-serve-row">
+                            <span class="vhcs-serve-num">01</span>
+                            <div>
+                                <h4>Education Support</h4>
+                                <p>Keeping children equipped with fees, books, uniforms, and tutors across every school term.</p>
+                            </div>
+                            <a href="sponsor.html" class="vhcs-serve-link">Sponsor <i class="fa fa-angle-right"></i></a>
+                        </div>
+                        <div class="vhcs-serve-row">
+                            <span class="vhcs-serve-num">02</span>
+                            <div>
+                                <h4>Health &amp; Nutrition</h4>
+                                <p>Daily fortified meals, pediatric check-ups, immunizations, and prompt clinical care.</p>
+                            </div>
+                            <a href="#" class="vhcs-serve-link donate-box-btn">Support Us <i class="fa fa-angle-right"></i></a>
+                        </div>
+                        <div class="vhcs-serve-row">
+                            <span class="vhcs-serve-num">03</span>
+                            <div>
+                                <h4>Community Outreach</h4>
+                                <p>Food distribution and grass-roots visits extending care to disadvantaged neighborhoods in Lagos.</p>
+                            </div>
+                            <a href="#" class="vhcs-serve-link volunteer-btn">Get Involved <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Partners -->
         <section class="vhcs-partners">
             <div class="auto-container">
                 <div class="sec-title text-center">
@@ -681,23 +1037,26 @@
             </div>
         </section>
 
-        <!-- ── Call to Action ── -->
-        <section style="position: relative; padding: 120px 0; overflow: hidden;">
-            <div style="position: absolute; inset: 0; background: url('images/resource/image-14.jpg') center/cover no-repeat;"></div>
-            <div style="position: absolute; inset: 0; background: rgba(29, 23, 71, 0.82);"></div>
-            <div class="auto-container" style="position: relative; z-index: 2;">
-                <div class="text-center">
-                    <span class="subtitle" style="color: var(--theme-color-two);">Make a Difference</span>
-                    <h2 style="font-family:'Prata',serif; color:#fff; font-size:42px; margin: 14px 0 18px; line-height:1.3;">Every Child Deserves a Chance</h2>
-                    <p style="font-family:'Rubik',sans-serif; color:rgba(255,255,255,0.85); font-size:17px; margin-bottom:40px; max-width:600px; margin-left:auto; margin-right:auto; line-height:1.8;">Your support helps us continue our life-changing work across Lagos. Together we can give every child the shelter, education, and love they deserve.</p>
-                    <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center;">
-                        <a href="#" class="proj-btn-primary donate-box-btn">Donate Now</a>
-                        <a href="#" class="volunteer-btn" style="display:inline-block; padding:14px 38px; background:transparent; color:#fff !important; font-family:'Rubik',sans-serif; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; border-radius:29px; border:2px solid rgba(255,255,255,0.6); transition:all 0.3s ease; text-decoration:none; line-height:24px;">Volunteer With Us</a>
+        <!-- Call to Action -->
+        <section class="vhcs-cta-editorial">
+            <div class="auto-container">
+                <div class="vhcs-cta-split">
+                    <div class="vhcs-cta-copy">
+                        <span class="vhcs-proj-kicker">Make a Difference</span>
+                        <h2>Every Child Deserves a Chance</h2>
+                        <p>Your support helps us continue our life-changing work across Lagos. Together we can give every child the shelter, education, and care they deserve.</p>
+                    </div>
+                    <div class="vhcs-cta-panel">
+                        <span class="vhcs-cta-panel-label">Support Our Work</span>
+                        <div class="vhcs-cta-actions">
+                            <a href="#" class="vhcs-cta-btn-primary donate-box-btn">Donate Now</a>
+                            <a href="#" class="vhcs-cta-btn-ghost volunteer-btn">Become a Volunteer</a>
+                        </div>
+                        <a href="documents/urgent-needs-list.pdf" target="_blank" class="vhcs-cta-sublink">Download Urgent Needs List <i class="fa fa-angle-right"></i></a>
                     </div>
                 </div>
             </div>
         </section>
-
         <!-- Main Footer -->
         <style>
             .vhcs-footer {
