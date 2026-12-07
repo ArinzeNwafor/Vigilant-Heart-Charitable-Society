@@ -598,26 +598,62 @@
         </section>
         <script>
             (function() {
-                var tabs = document.querySelectorAll('.vhcs-sup-tab');
+                var section = document.querySelector('.vhcs-sup-grid');
+                var tabs = Array.prototype.slice.call(document.querySelectorAll('.vhcs-sup-tab'));
                 var panels = document.querySelectorAll('.vhcs-sup-panel');
                 if (!tabs.length) return;
 
-                tabs.forEach(function(tab) {
+                var currentIndex = 0;
+                var timer = null;
+                var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                function activateTab(idx) {
+                    currentIndex = (idx + tabs.length) % tabs.length;
+                    var tab = tabs[currentIndex];
+                    var targetId = 'vhcs-sup-' + tab.getAttribute('data-sup-tab');
+                    tabs.forEach(function(t) {
+                        t.classList.remove('is-active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    panels.forEach(function(p) {
+                        p.classList.remove('is-active');
+                    });
+                    tab.classList.add('is-active');
+                    tab.setAttribute('aria-selected', 'true');
+                    var panel = document.getElementById(targetId);
+                    if (panel) panel.classList.add('is-active');
+                }
+
+                function stopAuto() {
+                    if (timer) {
+                        clearInterval(timer);
+                        timer = null;
+                    }
+                }
+
+                function startAuto() {
+                    if (reducedMotion) return;
+                    stopAuto();
+                    timer = setInterval(function() {
+                        activateTab(currentIndex + 1);
+                    }, 5000);
+                }
+
+                tabs.forEach(function(tab, idx) {
                     tab.addEventListener('click', function() {
-                        var targetId = 'vhcs-sup-' + tab.getAttribute('data-sup-tab');
-                        tabs.forEach(function(t) {
-                            t.classList.remove('is-active');
-                            t.setAttribute('aria-selected', 'false');
-                        });
-                        panels.forEach(function(p) {
-                            p.classList.remove('is-active');
-                        });
-                        tab.classList.add('is-active');
-                        tab.setAttribute('aria-selected', 'true');
-                        var panel = document.getElementById(targetId);
-                        if (panel) panel.classList.add('is-active');
+                        activateTab(idx);
+                        startAuto();
                     });
                 });
+
+                if (section) {
+                    section.addEventListener('mouseenter', stopAuto);
+                    section.addEventListener('mouseleave', startAuto);
+                    section.addEventListener('focusin', stopAuto);
+                    section.addEventListener('focusout', startAuto);
+                }
+
+                startAuto();
 
                 var copyBtn = document.querySelector('.vhcs-sup-copy-btn');
                 if (copyBtn) {
