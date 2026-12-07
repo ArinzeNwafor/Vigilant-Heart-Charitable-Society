@@ -446,89 +446,200 @@
                     </div>
                 </div>
 
-                <!-- Service Culture Cards -->
+                <!-- Service Culture Editorial Sheet -->
                 <style>
-                    .service-culture-card {
-                        background: #fff;
-                        border-radius: 12px;
-                        padding: 35px 25px;
-                        text-align: center;
-                        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-                        transition: all 0.35s ease;
-                        height: 100%;
-                        border-bottom: 3px solid transparent;
+                    .vhcs-culture-wrap {
+                        margin-top: 64px;
                     }
-                    .service-culture-card:hover {
-                        transform: translateY(-8px);
-                        border-bottom: 3px solid var(--theme-color-two);
-                        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+                    .vhcs-culture-sheet {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+                        background: #ffffff;
+                        border: 1px solid #e7e0d6;
+                        border-radius: 4px;
+                        box-shadow: 0 18px 44px rgba(29, 23, 71, 0.05);
+                        overflow: hidden;
                     }
-                    .service-culture-card .icon-wrap {
-                        width: 75px;
-                        height: 75px;
-                        border-radius: 50%;
-                        background: #fff5f0;
+                    .vhcs-culture-lead {
+                        position: relative;
+                        background: #f6f2eb;
+                        border-right: 1px solid #e7e0d6;
+                        padding: 40px 36px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        overflow: hidden;
+                    }
+                    .vhcs-culture-wm {
+                        position: absolute;
+                        right: 18px;
+                        bottom: -18px;
+                        font-family: 'Prata', serif;
+                        font-size: 86px;
+                        line-height: 1;
+                        color: rgba(29, 23, 71, 0.055);
+                        pointer-events: none;
+                        user-select: none;
+                    }
+                    .vhcs-culture-kicker {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 11px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 1.6px;
+                        color: #f57134;
+                        margin-bottom: 12px;
+                    }
+                    .vhcs-culture-kicker::before {
+                        content: '';
+                        width: 26px;
+                        height: 2px;
+                        background: #f57134;
+                        flex-shrink: 0;
+                    }
+                    .vhcs-culture-lead h2 {
+                        position: relative;
+                        font-family: 'Prata', serif;
+                        font-size: 30px;
+                        line-height: 1.28;
+                        color: #1d1747;
+                        margin: 0 0 14px;
+                    }
+                    .vhcs-culture-lead p {
+                        position: relative;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 14.5px;
+                        line-height: 1.75;
+                        color: #5f5b70;
+                        margin: 0;
+                    }
+                    .vhcs-culture-grid {
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        background: #ffffff;
+                    }
+                    .vhcs-culture-cell {
+                        padding: 32px 30px;
+                        border-bottom: 1px solid #efe9e1;
+                        transition: background 0.25s ease;
+                    }
+                    .vhcs-culture-cell:nth-child(odd) {
+                        border-right: 1px solid #efe9e1;
+                    }
+                    .vhcs-culture-cell:nth-last-child(-n+2) {
+                        border-bottom: none;
+                    }
+                    .vhcs-culture-cell:hover {
+                        background: #fcfaf7;
+                    }
+                    .vhcs-culture-top {
                         display: flex;
                         align-items: center;
-                        justify-content: center;
-                        margin: 0 auto 22px;
-                        transition: all 0.35s ease;
+                        justify-content: space-between;
+                        margin-bottom: 14px;
                     }
-                    .service-culture-card:hover .icon-wrap {
-                        background: var(--theme-color-two);
+                    .vhcs-culture-num {
+                        font-family: 'Prata', serif;
+                        font-size: 20px;
+                        line-height: 1;
+                        color: #f57134;
                     }
-                    .service-culture-card .icon-wrap span {
-                        font-size: 32px;
-                        color: var(--theme-color-two);
-                        transition: all 0.35s ease;
-                    }
-                    .service-culture-card:hover .icon-wrap span {
-                        color: #fff;
-                    }
-                    .service-culture-card h5 {
-                        font-family: 'Rubik', sans-serif;
-                        font-size: 16px;
-                        font-weight: 600;
+                    .vhcs-culture-icon {
+                        font-size: 20px;
                         color: #1d1747;
-                        margin: 0;
+                        opacity: 0.72;
+                    }
+                    .vhcs-culture-cell h4 {
+                        font-family: 'Prata', serif;
+                        font-size: 17px;
                         line-height: 1.4;
+                        color: #1d1747;
+                        margin: 0 0 8px;
+                    }
+                    .vhcs-culture-cell p {
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 13.5px;
+                        line-height: 1.65;
+                        color: #6b6685;
+                        margin: 0;
+                    }
+                    @media (max-width: 991px) {
+                        .vhcs-culture-sheet {
+                            grid-template-columns: 1fr;
+                        }
+                        .vhcs-culture-lead {
+                            border-right: none;
+                            border-bottom: 1px solid #e7e0d6;
+                            padding: 32px 28px;
+                        }
+                    }
+                    @media (max-width: 767px) {
+                        .vhcs-culture-wrap {
+                            margin-top: 46px;
+                        }
+                        .vhcs-culture-lead {
+                            padding: 28px 22px;
+                        }
+                        .vhcs-culture-lead h2 {
+                            font-size: 25px;
+                        }
+                        .vhcs-culture-grid {
+                            grid-template-columns: 1fr;
+                        }
+                        .vhcs-culture-cell {
+                            padding: 24px 22px;
+                            border-right: none !important;
+                            border-bottom: 1px solid #efe9e1 !important;
+                        }
+                        .vhcs-culture-cell:last-child {
+                            border-bottom: none !important;
+                        }
                     }
                 </style>
-                <div class="row" style="margin-top: 60px;">
-                    <div class="col-12 text-center" style="margin-bottom: 35px;">
-                        <span style="color: var(--theme-color-two); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">How We Work</span>
-                        <h2 style="font-family: 'Prata', serif; color: #1d1747; margin-top: 10px;">Our Service Culture</h2>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="service-culture-card">
-                            <div class="icon-wrap">
-                                <span class="flaticon-world"></span>
-                            </div>
-                            <h5>A Clear Understanding of Our Mission</h5>
+                <div class="vhcs-culture-wrap">
+                    <div class="vhcs-culture-sheet">
+                        <div class="vhcs-culture-lead">
+                            <span class="vhcs-culture-wm" aria-hidden="true">04</span>
+                            <span class="vhcs-culture-kicker">How We Work</span>
+                            <h2>Our Service Culture</h2>
+                            <p>Every meal prepared, classroom supported, and child welcomed at VHCS rests on four steady commitments shared across our caregivers and staff.</p>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="service-culture-card">
-                            <div class="icon-wrap">
-                                <span class="flaticon-reward"></span>
+                        <div class="vhcs-culture-grid">
+                            <div class="vhcs-culture-cell">
+                                <div class="vhcs-culture-top">
+                                    <span class="vhcs-culture-num">01</span>
+                                    <span class="vhcs-culture-icon flaticon-world"></span>
+                                </div>
+                                <h4>A Clear Understanding of Our Mission</h4>
+                                <p>Guided by our 2007 mandate to give orphaned and vulnerable children stable shelter, education, and protection.</p>
                             </div>
-                            <h5>A Standard of Excellence</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="service-culture-card">
-                            <div class="icon-wrap">
-                                <span class="flaticon-hands-and-gestures"></span>
+                            <div class="vhcs-culture-cell">
+                                <div class="vhcs-culture-top">
+                                    <span class="vhcs-culture-num">02</span>
+                                    <span class="vhcs-culture-icon flaticon-reward"></span>
+                                </div>
+                                <h4>A Standard of Excellence</h4>
+                                <p>Attentive daily care, clean dormitories, balanced meals, and consistent educational support without compromise.</p>
                             </div>
-                            <h5>Spirit of Service</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="service-culture-card">
-                            <div class="icon-wrap">
-                                <span class="flaticon-love"></span>
+                            <div class="vhcs-culture-cell">
+                                <div class="vhcs-culture-top">
+                                    <span class="vhcs-culture-num">03</span>
+                                    <span class="vhcs-culture-icon flaticon-hands-and-gestures"></span>
+                                </div>
+                                <h4>Spirit of Service</h4>
+                                <p>Serving every child with patience, compassion, and respect regardless of background, faith, or circumstance.</p>
                             </div>
-                            <h5>Pride in Work Well Done</h5>
+                            <div class="vhcs-culture-cell">
+                                <div class="vhcs-culture-top">
+                                    <span class="vhcs-culture-num">04</span>
+                                    <span class="vhcs-culture-icon flaticon-love"></span>
+                                </div>
+                                <h4>Pride in Work Well Done</h4>
+                                <p>Faithful, transparent stewardship across our caregivers, educators, and administration in everything entrusted to us.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
