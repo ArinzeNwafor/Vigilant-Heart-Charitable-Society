@@ -2422,14 +2422,173 @@
             </div>
         </section>
 
-<!-- CTA Section -->
-        <section class="vhcs-cta-section" style="background: linear-gradient(rgba(29, 23, 71, 0.85), rgba(29, 23, 71, 0.85)), url(images/resource/image-14.jpg) center/cover; padding: 120px 0;">
-            <div class="auto-container text-center">
-                <h2 style="color: #fff; font-size: 48px; font-weight: 700; margin-bottom: 20px;">Make a Difference Today</h2>
-                <div class="text" style="color: rgba(255,255,255,0.9); font-size: 18px; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">Join our family of supporters and help us bring hope, shelter, and a bright future to vulnerable children. Your contribution creates a lasting impact.</div>
-                <div class="link-btn d-flex justify-content-center align-items-center flex-wrap" style="gap: 15px;">
-                    <a href="#" class="theme-btn btn-style-five donate-box-btn"><span>Donate Now</span></a>
-                    <a href="#" class="theme-btn btn-style-five volunteer-btn"><span>Become a Volunteer</span></a>
+        <!-- CTA Section -->
+        <style>
+            .vhcs-cta-editorial {
+                position: relative;
+                padding: 96px 0;
+                background: url('images/resource/image-14.jpg') center 28% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-cta-editorial::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(105deg, rgba(12, 12, 16, 0.90) 0%, rgba(16, 16, 20, 0.78) 55%, rgba(12, 12, 16, 0.88) 100%);
+            }
+            .vhcs-cta-editorial .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-cta-split {
+                display: grid;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                gap: 44px;
+                align-items: center;
+            }
+            .vhcs-cta-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.8px;
+                color: #f57134;
+                margin-bottom: 14px;
+            }
+            .vhcs-cta-kicker::before {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-cta-copy h2 {
+                font-family: 'Prata', serif;
+                font-size: 44px;
+                line-height: 1.18;
+                color: #ffffff;
+                margin: 0 0 16px;
+            }
+            .vhcs-cta-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15.5px;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.84);
+                margin: 0;
+                max-width: 560px;
+            }
+            .vhcs-cta-panel {
+                background: rgba(16, 16, 20, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-left: 3px solid #f57134;
+                border-radius: 4px;
+                padding: 32px 34px;
+            }
+            .vhcs-cta-panel-label {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.58);
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .vhcs-cta-btn-primary,
+            .vhcs-cta-btn-ghost {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 14px 24px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                letter-spacing: 0.4px;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+                flex: 1 1 160px;
+            }
+            .vhcs-cta-btn-primary {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-primary:hover {
+                background: #e05e22;
+                border-color: #e05e22;
+            }
+            .vhcs-cta-btn-ghost {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.34);
+                color: #ffffff !important;
+            }
+            .vhcs-cta-btn-ghost:hover {
+                background: #ffffff;
+                border-color: #ffffff;
+                color: #141418 !important;
+            }
+            .vhcs-cta-sublink {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1px solid #f57134;
+                padding-bottom: 2px;
+                transition: color 0.25s ease, gap 0.25s ease;
+            }
+            .vhcs-cta-sublink:hover {
+                color: #f57134;
+                gap: 11px;
+            }
+            @media (max-width: 991px) {
+                .vhcs-cta-split {
+                    grid-template-columns: 1fr;
+                    gap: 30px;
+                }
+            }
+            @media (max-width: 767px) {
+                .vhcs-cta-editorial {
+                    padding: 72px 0;
+                }
+                .vhcs-cta-copy h2 {
+                    font-size: 32px;
+                }
+                .vhcs-cta-panel {
+                    padding: 26px 22px;
+                }
+            }
+        </style>
+        <section class="vhcs-cta-editorial">
+            <div class="auto-container">
+                <div class="vhcs-cta-split">
+                    <div class="vhcs-cta-copy">
+                        <span class="vhcs-cta-kicker">Get Involved</span>
+                        <h2>Make a Difference Today</h2>
+                        <p>Join our family of supporters and help us bring hope, shelter, and a bright future to vulnerable children. Your contribution creates a lasting impact.</p>
+                    </div>
+                    <div class="vhcs-cta-panel">
+                        <span class="vhcs-cta-panel-label">Choose How to Support</span>
+                        <div class="vhcs-cta-actions">
+                            <a href="#" class="vhcs-cta-btn-primary donate-box-btn">Donate Now</a>
+                            <a href="#" class="vhcs-cta-btn-ghost volunteer-btn">Become a Volunteer</a>
+                        </div>
+                        <a href="sponsor.html" class="vhcs-cta-sublink">Explore Child Sponsorship <i class="fa fa-angle-right"></i></a>
+                    </div>
                 </div>
             </div>
         </section>
