@@ -319,23 +319,184 @@
                         </div>
                     </div>
                 </div>
-                <div class="row align-items-stretch" style="margin-top: 55px; margin-bottom: 20px;">
-                    <div class="col-lg-5 mb-4 mb-lg-0">
-                        <div style="height: 100%; min-height: 290px; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 12px 32px rgba(29,23,71,0.14);">
-                            <img src="images/resource/kitchen.jpg" alt="VHCS Mobile Soup Kitchen feeding children in Lagos communities" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
-                            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; background: linear-gradient(transparent, rgba(29,23,71,0.88)); color: #fff; font-family: 'Rubik', sans-serif; font-size: 13px; font-weight: 500;">
-                                Mobile Soup Kitchen &amp; Early Community Outreach
+                <!-- Founding Registration Charter & Mobile Soup Kitchen -->
+                <style>
+                    .vhcs-charter-wrap {
+                        margin-top: 58px;
+                        margin-bottom: 56px;
+                    }
+                    .vhcs-charter-sheet {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+                        border: 1px solid #e7e0d6;
+                        border-radius: 4px;
+                        overflow: hidden;
+                        box-shadow: 0 18px 46px rgba(29, 23, 71, 0.08);
+                        background: #141418;
+                    }
+                    .vhcs-charter-photo {
+                        position: relative;
+                        min-height: 360px;
+                        background: #0e0e10;
+                        overflow: hidden;
+                    }
+                    .vhcs-charter-photo img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center 20%;
+                        display: block;
+                    }
+                    .vhcs-charter-caption {
+                        position: absolute;
+                        left: 18px;
+                        right: 18px;
+                        bottom: 18px;
+                        background: rgba(12, 12, 14, 0.90);
+                        border-left: 3px solid #f57134;
+                        border-radius: 3px;
+                        padding: 12px 16px;
+                    }
+                    .vhcs-charter-caption span {
+                        display: block;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 10px;
+                        font-weight: 700;
+                        letter-spacing: 1.5px;
+                        text-transform: uppercase;
+                        color: #f57134;
+                        margin-bottom: 3px;
+                    }
+                    .vhcs-charter-caption p {
+                        font-family: 'Prata', serif;
+                        font-size: 14px;
+                        line-height: 1.4;
+                        color: #ffffff;
+                        margin: 0;
+                    }
+                    .vhcs-charter-body {
+                        position: relative;
+                        padding: 40px 44px 36px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        background: #141418;
+                    }
+                    .vhcs-charter-kicker {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 11px;
+                        font-weight: 700;
+                        letter-spacing: 1.7px;
+                        text-transform: uppercase;
+                        color: #f57134;
+                        margin-bottom: 16px;
+                    }
+                    .vhcs-charter-kicker::before {
+                        content: '';
+                        width: 28px;
+                        height: 2px;
+                        background: #f57134;
+                        flex-shrink: 0;
+                    }
+                    .vhcs-charter-quote {
+                        position: relative;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 15.5px;
+                        line-height: 1.85;
+                        color: rgba(255, 255, 255, 0.9);
+                        margin: 0 0 28px;
+                        padding-left: 22px;
+                        border-left: 2px solid rgba(245, 113, 52, 0.7);
+                    }
+                    .vhcs-charter-pillars {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: 16px;
+                        padding-top: 22px;
+                        border-top: 1px solid rgba(255, 255, 255, 0.12);
+                    }
+                    .vhcs-charter-pillar span {
+                        display: block;
+                        font-family: 'Prata', serif;
+                        font-size: 14px;
+                        color: #ffffff;
+                        margin-bottom: 2px;
+                    }
+                    .vhcs-charter-pillar small {
+                        display: block;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 12px;
+                        line-height: 1.45;
+                        color: rgba(255, 255, 255, 0.62);
+                    }
+                    .vhcs-charter-pillar em {
+                        font-style: normal;
+                        color: #f57134;
+                        font-family: 'Rubik', sans-serif;
+                        font-size: 11px;
+                        font-weight: 700;
+                        letter-spacing: 1px;
+                        margin-right: 6px;
+                    }
+                    @media (max-width: 991px) {
+                        .vhcs-charter-sheet {
+                            grid-template-columns: 1fr;
+                        }
+                        .vhcs-charter-photo {
+                            min-height: 300px;
+                            max-height: 360px;
+                        }
+                        .vhcs-charter-body {
+                            padding: 32px 28px;
+                        }
+                    }
+                    @media (max-width: 575px) {
+                        .vhcs-charter-wrap {
+                            margin-top: 42px;
+                            margin-bottom: 40px;
+                        }
+                        .vhcs-charter-body {
+                            padding: 26px 22px;
+                        }
+                        .vhcs-charter-pillars {
+                            grid-template-columns: 1fr;
+                            gap: 12px;
+                        }
+                        .vhcs-charter-caption {
+                            left: 12px;
+                            right: 12px;
+                            bottom: 12px;
+                        }
+                    }
+                </style>
+                <div class="vhcs-charter-wrap">
+                    <div class="vhcs-charter-sheet">
+                        <div class="vhcs-charter-photo">
+                            <img src="images/resource/kitchen.jpg" alt="VHCS Mobile Soup Kitchen and Community Distribution outreach in Lagos" loading="lazy" decoding="async">
+                            <div class="vhcs-charter-caption">
+                                <span>Field Outreach</span>
+                                <p>Mobile Soup Kitchen &amp; Community Distribution</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-7">
-                        <div style="position: relative; height: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 15px 40px rgba(29,23,71,0.18); background: #1d1747;">
-                            <div style="position: absolute; inset: 0; background: url('images/resource/Image Sep 29, 2026.png') center/cover no-repeat; opacity: 0.22;"></div>
-                            <div style="position: relative; z-index: 2; padding: 40px 42px; height: 100%; display: flex; align-items: flex-start; gap: 24px;">
-                                <div style="flex-shrink: 0; padding-top: 4px;">
-                                    <i class="fa fa-quote-left" style="font-size: 36px; color: var(--theme-color-two);"></i>
+                        <div class="vhcs-charter-body">
+                            <span class="vhcs-charter-kicker">Formal Registration &bull; Sep 2007</span>
+                            <p class="vhcs-charter-quote">Mrs. Maria Osawemen's passion for the underprivileged, sympathy for the suffering, and her self-sacrificing charity was given a form and structure when The Vigilant Heart Charitable Society was formally registered by Barr. Osawemen as a non-profit organisation for the provision of shelter for orphans, abandoned, and vulnerable children. It was also established to foster access to good quality education by underprivileged children and protect children against abuses at every stage of their development.</p>
+                            <div class="vhcs-charter-pillars">
+                                <div class="vhcs-charter-pillar">
+                                    <span><em>01</em>Shelter</span>
+                                    <small>Safe home for orphans &amp; abandoned children</small>
                                 </div>
-                                <p style="margin: 0; font-family: 'Rubik', sans-serif; font-size: 1.03rem; line-height: 1.85; color: rgba(255,255,255,0.92);">Mrs. Maria Osawemen's passion for the underprivileged, sympathy for the suffering, and her self-sacrificing charity was given a form and structure when The Vigilant Heart Charitable Society was formally registered by Barr. Osawemen as a non-profit organisation for the provision of shelter for orphans, abandoned, and vulnerable children. It was also established to foster access to good quality education by underprivileged children and protect children against abuses at every stage of their development.</p>
+                                <div class="vhcs-charter-pillar">
+                                    <span><em>02</em>Education</span>
+                                    <small>Access to formal quality schooling</small>
+                                </div>
+                                <div class="vhcs-charter-pillar">
+                                    <span><em>03</em>Protection</span>
+                                    <small>Safeguarding children at every stage</small>
+                                </div>
                             </div>
                         </div>
                     </div>
