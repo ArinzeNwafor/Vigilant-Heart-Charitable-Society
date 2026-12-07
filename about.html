@@ -381,6 +381,24 @@
                         flex-direction: column;
                         justify-content: center;
                         background: #141418;
+                        overflow: hidden;
+                    }
+                    .vhcs-charter-bg {
+                        position: absolute;
+                        inset: 0;
+                        background: url('images/resource/Image Sep 29, 2026.png') center 25% / cover no-repeat;
+                        z-index: 0;
+                    }
+                    .vhcs-charter-body::after {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(155deg, rgba(16, 16, 20, 0.72) 0%, rgba(12, 12, 16, 0.84) 100%);
+                        z-index: 1;
+                    }
+                    .vhcs-charter-body > *:not(.vhcs-charter-bg) {
+                        position: relative;
+                        z-index: 2;
                     }
                     .vhcs-charter-kicker {
                         display: inline-flex;
@@ -482,6 +500,7 @@
                             </div>
                         </div>
                         <div class="vhcs-charter-body">
+                            <div class="vhcs-charter-bg" aria-hidden="true"></div>
                             <span class="vhcs-charter-kicker">Formal Registration &bull; Sep 2007</span>
                             <p class="vhcs-charter-quote">Mrs. Maria Osawemen's passion for the underprivileged, sympathy for the suffering, and her self-sacrificing charity was given a form and structure when The Vigilant Heart Charitable Society was formally registered by Barr. Osawemen as a non-profit organisation for the provision of shelter for orphans, abandoned, and vulnerable children. It was also established to foster access to good quality education by underprivileged children and protect children against abuses at every stage of their development.</p>
                             <div class="vhcs-charter-pillars">
