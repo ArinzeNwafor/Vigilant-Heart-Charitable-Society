@@ -539,13 +539,6 @@
                                 <span class="vhcs-sup-badge">Financial Support</span>
                                 <h3>Support Their Daily Care</h3>
                                 <p>Your gift goes directly toward nourishing meals, private-school fees, and medical care every day.</p>
-                                <div class="vhcs-sup-bank">
-                                    <div class="vhcs-sup-bank-meta">
-                                        <small>Zenith Bank (NGN)</small>
-                                        <strong>1011467883</strong>
-                                    </div>
-                                    <button type="button" class="vhcs-sup-copy-btn" data-copy-acc="1011467883"><i class="fa fa-copy"></i> Copy</button>
-                                </div>
                                 <div class="vhcs-sup-actions">
                                     <a href="#" class="vhcs-sup-btn-primary donate-box-btn">Donate Now</a>
                                 </div>
@@ -654,20 +647,6 @@
                 }
 
                 startAuto();
-
-                var copyBtn = document.querySelector('.vhcs-sup-copy-btn');
-                if (copyBtn) {
-                    copyBtn.addEventListener('click', function() {
-                        var acc = copyBtn.getAttribute('data-copy-acc');
-                        if (!acc || !navigator.clipboard) return;
-                        navigator.clipboard.writeText(acc).then(function() {
-                            copyBtn.innerHTML = '<i class="fa fa-check"></i> Copied';
-                            setTimeout(function() {
-                                copyBtn.innerHTML = '<i class="fa fa-copy"></i> Copy';
-                            }, 2000);
-                        });
-                    });
-                }
             })();
         </script>
 
