@@ -109,6 +109,9 @@
 		hiddenBarClose.on("click", function() {
 			hideMenu();
 		});
+		$(".hidden-sidebar .donate-box-btn, .hidden-sidebar .volunteer-btn").on("click", function() {
+			hideMenu();
+		});
 	}
 
 	if ($('.nav-overlay').length) {
