@@ -268,7 +268,21 @@
         </section>
 
         <!-- Page Title -->
-        <section class="page-title" style="background-image: url(images/background/bg-3.jpg);">
+        <style>
+            .page-title.page-title--sponsor {
+                background-attachment: scroll !important;
+                background-position: center center !important;
+                background-size: cover !important;
+            }
+            .page-title.page-title--sponsor::before {
+                background-color: transparent !important;
+                background: linear-gradient(180deg, rgba(6, 6, 10, 0.08) 0%, rgba(4, 4, 8, 0.18) 100%) !important;
+            }
+            .page-title.page-title--sponsor h1 {
+                text-shadow: 0 2px 16px rgba(10, 8, 28, 0.6);
+            }
+        </style>
+        <section class="page-title page-title--sponsor" style="background-image: url(images/background/bg-3.jpg);">
             <div class="auto-container">
                 <div class="content-box">
                     <h1>Sponsor a Child</h1>
@@ -280,25 +294,461 @@
             </div>
         </section>
 
+        <style>
+            /* ── Sponsor Page Editorial Styles ── */
+            .vhcs-sp-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.7px;
+                color: #f57134;
+                margin-bottom: 12px;
+            }
+            .vhcs-sp-kicker::before {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-sp-overview {
+                padding: 88px 0 84px;
+                background: #ffffff;
+            }
+            .vhcs-sp-media {
+                position: relative;
+                padding: 0 18px 18px 0;
+            }
+            .vhcs-sp-backdrop {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                right: 0;
+                bottom: 0;
+                background: #f6f2eb;
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                z-index: 0;
+            }
+            .vhcs-sp-frame {
+                position: relative;
+                z-index: 1;
+                border-radius: 4px;
+                overflow: hidden;
+                border: 1px solid #e7e0d6;
+                box-shadow: 0 20px 46px rgba(29, 23, 71, 0.12);
+                background: #0e0e10;
+            }
+            .vhcs-sp-frame img {
+                width: 100%;
+                height: 410px;
+                object-fit: cover;
+                object-position: center top;
+                display: block;
+            }
+            .vhcs-sp-caption {
+                position: absolute;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                z-index: 2;
+                background: rgba(12, 12, 14, 0.90);
+                border-left: 3px solid #f57134;
+                border-radius: 3px;
+                padding: 12px 16px;
+            }
+            .vhcs-sp-caption span {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #f57134;
+                margin-bottom: 3px;
+            }
+            .vhcs-sp-caption p {
+                font-family: 'Prata', serif;
+                font-size: 14.5px;
+                line-height: 1.4;
+                color: #ffffff;
+                margin: 0;
+            }
+            .vhcs-sp-overview h2 {
+                font-family: 'Prata', serif;
+                font-size: 40px;
+                line-height: 1.2;
+                color: #1d1747;
+                margin: 0 0 18px;
+            }
+            .vhcs-sp-overview .vhcs-sp-copy p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15px;
+                line-height: 1.82;
+                color: #555169;
+                margin: 0 0 16px;
+            }
+            .vhcs-sp-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 24px;
+            }
+            .vhcs-sp-btn-primary,
+            .vhcs-sp-btn-line {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 13px 26px;
+                border-radius: 3px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            }
+            .vhcs-sp-btn-primary {
+                background: #f57134;
+                border: 1px solid #f57134;
+                color: #ffffff !important;
+            }
+            .vhcs-sp-btn-primary:hover {
+                background: #141418;
+                border-color: #141418;
+            }
+            .vhcs-sp-btn-line {
+                background: transparent;
+                border: 1px solid #1d1747;
+                color: #1d1747 !important;
+            }
+            .vhcs-sp-btn-line:hover {
+                background: #1d1747;
+                color: #ffffff !important;
+            }
+            /* How Sponsorship Works 4-Bay Ledger */
+            .vhcs-steps-section {
+                padding: 86px 0;
+                background: #f8f9fa;
+            }
+            .vhcs-steps-head {
+                text-align: center;
+                max-width: 600px;
+                margin: 0 auto 44px;
+            }
+            .vhcs-steps-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.7px;
+                color: #f57134;
+                margin-bottom: 12px;
+            }
+            .vhcs-steps-kicker::before,
+            .vhcs-steps-kicker::after {
+                content: '';
+                width: 24px;
+                height: 2px;
+                background: #f57134;
+                flex-shrink: 0;
+            }
+            .vhcs-steps-head h2 {
+                font-family: 'Prata', serif;
+                font-size: 38px;
+                color: #1d1747;
+                margin: 0;
+            }
+            .vhcs-steps-sheet {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                background: #ffffff;
+                border: 1px solid #e7e0d6;
+                border-top: 3px solid #1d1747;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 16px 42px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-step-bay {
+                padding: 32px 26px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-step-bay + .vhcs-step-bay {
+                border-left: 1px solid #efe9e1;
+            }
+            .vhcs-step-bay:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-step-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+            .vhcs-step-num {
+                font-family: 'Prata', serif;
+                font-size: 24px;
+                line-height: 1;
+                color: #f57134;
+            }
+            .vhcs-step-icon {
+                font-size: 24px;
+                color: #1d1747;
+                opacity: 0.72;
+            }
+            .vhcs-step-bay h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 8px;
+            }
+            .vhcs-step-bay p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.8px;
+                line-height: 1.68;
+                color: #6b6685;
+                margin: 0;
+            }
+            /* Holistic Care Split Sheet */
+            .vhcs-care-section {
+                padding: 86px 0;
+                background: #ffffff;
+            }
+            .vhcs-care-sheet {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                background: #ffffff;
+                box-shadow: 0 18px 44px rgba(29, 23, 71, 0.05);
+            }
+            .vhcs-care-lead {
+                position: relative;
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 40px 36px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .vhcs-care-wm {
+                position: absolute;
+                right: 18px;
+                bottom: -16px;
+                font-family: 'Prata', serif;
+                font-size: 86px;
+                line-height: 1;
+                color: rgba(29, 23, 71, 0.055);
+                pointer-events: none;
+                user-select: none;
+            }
+            .vhcs-care-lead h2 {
+                position: relative;
+                font-family: 'Prata', serif;
+                font-size: 30px;
+                line-height: 1.25;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-care-lead p {
+                position: relative;
+                font-family: 'Rubik', sans-serif;
+                font-size: 14.5px;
+                line-height: 1.75;
+                color: #5f5b70;
+                margin: 0;
+            }
+            .vhcs-care-rows {
+                display: flex;
+                flex-direction: column;
+            }
+            .vhcs-care-row {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) auto;
+                gap: 18px;
+                align-items: center;
+                padding: 28px 32px;
+                border-bottom: 1px solid #efe9e1;
+                transition: background 0.25s ease;
+            }
+            .vhcs-care-row:last-child {
+                border-bottom: none;
+            }
+            .vhcs-care-row:hover {
+                background: #fcfaf7;
+            }
+            .vhcs-care-num {
+                font-family: 'Prata', serif;
+                font-size: 22px;
+                color: #f57134;
+                line-height: 1;
+            }
+            .vhcs-care-row h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                color: #1d1747;
+                margin: 0 0 5px;
+            }
+            .vhcs-care-row p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 14px;
+                line-height: 1.65;
+                color: #6b6685;
+                margin: 0;
+            }
+            .vhcs-care-icon {
+                font-size: 30px;
+                color: #1d1747;
+                opacity: 0.7;
+            }
+            /* Dark Editorial Impact Ledger */
+            .vhcs-sp-vision {
+                position: relative;
+                padding: 92px 0;
+                background: url('images/background/bg-6.jpg') center 30% / cover no-repeat;
+                overflow: hidden;
+            }
+            .vhcs-sp-vision::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(160deg, rgba(16, 13, 42, 0.78) 0%, rgba(22, 18, 56, 0.86) 55%, rgba(12, 10, 32, 0.94) 100%);
+            }
+            .vhcs-sp-vision .auto-container {
+                position: relative;
+                z-index: 2;
+            }
+            .vhcs-sp-ledger {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                background: rgba(15, 12, 38, 0.56);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .vhcs-sp-bay {
+                position: relative;
+                padding: 36px 34px 34px;
+                transition: background 0.25s ease;
+            }
+            .vhcs-sp-bay::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 2px;
+                background: #f57134;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.3s ease;
+            }
+            .vhcs-sp-bay:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+            .vhcs-sp-bay:hover::before {
+                transform: scaleX(1);
+            }
+            .vhcs-sp-bay + .vhcs-sp-bay {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .vhcs-sp-bay-idx {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.6px;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 18px;
+            }
+            .vhcs-sp-bay .count-box {
+                font-family: 'Prata', serif;
+                font-size: 56px;
+                line-height: 1;
+                color: #ffffff;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: baseline;
+                gap: 3px;
+            }
+            .vhcs-sp-bay .count-plus {
+                color: #f57134;
+                font-size: 38px;
+                font-family: 'Rubik', sans-serif;
+                font-weight: 600;
+            }
+            .vhcs-sp-bay h4 {
+                font-family: 'Prata', serif;
+                font-size: 19px;
+                line-height: 1.35;
+                color: #ffffff;
+                margin: 0 0 6px;
+            }
+            .vhcs-sp-bay p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13.5px;
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.68);
+                margin: 0;
+            }
+            @media (max-width: 991px) {
+                .vhcs-sp-overview .vhcs-sp-copy { margin-top: 34px; }
+                .vhcs-steps-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .vhcs-step-bay:nth-child(3) { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-step-bay:nth-child(4) { border-top: 1px solid #efe9e1; }
+                .vhcs-care-sheet { grid-template-columns: 1fr; }
+                .vhcs-care-lead { border-right: none; border-bottom: 1px solid #e7e0d6; }
+                .vhcs-sp-ledger { grid-template-columns: 1fr; }
+                .vhcs-sp-bay + .vhcs-sp-bay { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+            }
+            @media (max-width: 767px) {
+                .vhcs-sp-overview, .vhcs-steps-section, .vhcs-care-section, .vhcs-sp-vision { padding: 66px 0; }
+                .vhcs-sp-overview h2, .vhcs-steps-head h2 { font-size: 30px; }
+                .vhcs-sp-frame img { height: 310px; }
+                .vhcs-sp-media { padding: 0 12px 12px 0; }
+                .vhcs-sp-backdrop { top: 14px; left: 14px; }
+                .vhcs-steps-sheet { grid-template-columns: 1fr; }
+                .vhcs-step-bay + .vhcs-step-bay { border-left: none; border-top: 1px solid #efe9e1; }
+                .vhcs-care-row { grid-template-columns: 38px minmax(0, 1fr); padding: 22px; }
+                .vhcs-care-icon { display: none; }
+                .vhcs-sp-bay .count-box { font-size: 46px; }
+            }
+        </style>
+
         <!-- Program Overview Section -->
-        <section class="about-section" style="padding: 100px 0;">
+        <section class="vhcs-sp-overview">
             <div class="auto-container">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
-                        <div class="image-box">
-                            <div class="image"><img src="images/resource/sponosor-a-child.jpg" alt="Sponsor a Child at VHCS" style="border-radius: 10px; width:100%;"></div>
+                        <div class="vhcs-sp-media">
+                            <div class="vhcs-sp-backdrop" aria-hidden="true"></div>
+                            <div class="vhcs-sp-frame">
+                                <img src="images/resource/sponosor-a-child.jpg" alt="Sponsor a Child at Vigilant Heart Charitable Society">
+                                <div class="vhcs-sp-caption">
+                                    <span>Education Sponsorship</span>
+                                    <p>Steady schooling, daily meals &amp; family warmth in Lagos</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="about-content-block" style="padding-left: 30px;">
-                            <h4>Change a Destiny</h4>
-                            <h1>Sponsor a Child Today</h1>
-                            <div class="text">
-                                <p>There is no gift more profound than the gift of opportunity. When you sponsor a child at the Vigilant Heart Charitable Society, you aren't just making a donation—you are becoming a permanent part of a child's story, offering them the firm foundation they need for a brighter, secure future.</p>
-                                <p>Your generosity ensures that a child who might otherwise be forgotten receives consistent, nutritious meals, access to quality education, proper healthcare, and most importantly, the warmth and stability of a loving family environment. Together, we can break the cycle of poverty and raise the next generation of bright, capable leaders.</p>
-                            </div>
-                            <div class="link-btn mt-4">
-                                <a href="#" class="theme-btn btn-style-one donate-box-btn"><span>Become a Sponsor</span></a>
+                        <div class="vhcs-sp-copy pl-lg-4">
+                            <span class="vhcs-sp-kicker">Change a Destiny</span>
+                            <h2>Sponsor a Child Today</h2>
+                            <p>There is no gift more profound than the gift of opportunity. When you sponsor a child at the Vigilant Heart Charitable Society, you aren't just making a donation &mdash; you become a lasting part of a child's story, offering the firm foundation they need for a secure future.</p>
+                            <p>Your generosity ensures a vulnerable child receives consistent, nutritious meals, quality classroom education, proper healthcare, and the warmth of a loving family environment. Together, we can break the cycle of hardship and raise confident young leaders.</p>
+                            <div class="vhcs-sp-actions">
+                                <a href="#" class="vhcs-sp-btn-primary donate-box-btn">Become a Sponsor</a>
+                                <a href="#" class="vhcs-sp-btn-line volunteer-btn">Become a Volunteer</a>
                             </div>
                         </div>
                     </div>
@@ -307,97 +757,120 @@
         </section>
 
         <!-- How It Works Section -->
-        <section class="history-section" style="background-color:#f8f9fa;">
+        <section class="vhcs-steps-section">
             <div class="auto-container">
-                <div class="sec-title text-center mb-5">
-                    <span class="subtitle">Simple Process</span>
+                <div class="vhcs-steps-head">
+                    <span class="vhcs-steps-kicker">Simple Process</span>
                     <h2>How Sponsorship Works</h2>
                 </div>
-                <div class="row text-center mt-5">
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="icon-box" style="font-size: 50px; color: var(--theme-color-two); margin-bottom: 20px;"><span class="flaticon-volunteer"></span></div>
-                        <h4>1. Choose</h4>
-                        <div class="text mt-3">Reach out to us to select a sponsorship tier, or let our team match you with a child whose needs fit your giving capacity.</div>
+                <div class="vhcs-steps-sheet">
+                    <div class="vhcs-step-bay">
+                        <div class="vhcs-step-top">
+                            <span class="vhcs-step-num">01</span>
+                            <span class="vhcs-step-icon flaticon-volunteer"></span>
+                        </div>
+                        <h4>Choose</h4>
+                        <p>Reach out to our team to choose a sponsorship commitment or match with a child's educational needs.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="icon-box" style="font-size: 50px; color: var(--theme-color-two); margin-bottom: 20px;"><span class="flaticon-donation-1"></span></div>
-                        <h4>2. Contribute</h4>
-                        <div class="text mt-3">Make your contribution securely via direct bank transfer, USSD, or our online payment portal.</div>
+                    <div class="vhcs-step-bay">
+                        <div class="vhcs-step-top">
+                            <span class="vhcs-step-num">02</span>
+                            <span class="vhcs-step-icon flaticon-donation-1"></span>
+                        </div>
+                        <h4>Contribute</h4>
+                        <p>Complete your contribution cleanly via direct bank transfer or Zenith <strong>*966#</strong> USSD and send your reference.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="icon-box" style="font-size: 50px; color: var(--theme-color-two); margin-bottom: 20px;"><span class="flaticon-mail"></span></div>
-                        <h4>3. Follow Up</h4>
-                        <div class="text mt-3">Receive warm, regular updates and photos showcasing the beautiful progress your sponsored child is making.</div>
+                    <div class="vhcs-step-bay">
+                        <div class="vhcs-step-top">
+                            <span class="vhcs-step-num">03</span>
+                            <span class="vhcs-step-icon flaticon-mail"></span>
+                        </div>
+                        <h4>Follow Up</h4>
+                        <p>Receive warm updates from our Lagos home celebrating the milestones and academic growth your support sustains.</p>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="icon-box" style="font-size: 50px; color: var(--theme-color-two); margin-bottom: 20px;"><span class="flaticon-heart"></span></div>
-                        <h4>4. Impact</h4>
-                        <div class="text mt-3">Watch with pride as the child you sponsor grows, thrives, and steps confidently into a better future.</div>
+                    <div class="vhcs-step-bay">
+                        <div class="vhcs-step-top">
+                            <span class="vhcs-step-num">04</span>
+                            <span class="vhcs-step-icon flaticon-heart"></span>
+                        </div>
+                        <h4>Impact</h4>
+                        <p>Watch a child grow with stability, confidence, and the freedom to pursue bright educational dreams.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- What Your Sponsorship Covers -->
-        <section class="about-section" style="padding: 100px 0;">
+        <section class="vhcs-care-section">
             <div class="auto-container">
-                <div class="sec-title text-center">
-                    <span class="subtitle">Holistic Care</span>
-                    <h2>What Your Support Provides</h2>
-                </div>
-                <div class="row justify-content-center mt-5">
-                    <div class="col-lg-4 col-md-6 text-center mb-4">
-                        <div class="icon-box" style="font-size: 60px; color: var(--theme-color); margin-bottom: 15px;"><span class="flaticon-reading"></span></div>
-                        <h4>Quality Education</h4>
-                        <p class="mt-3 text">Covers school fees, essential textbooks, stationery, and proper school uniforms.</p>
+                <div class="vhcs-care-sheet">
+                    <div class="vhcs-care-lead">
+                        <span class="vhcs-care-wm" aria-hidden="true">03</span>
+                        <span class="vhcs-sp-kicker">Holistic Care</span>
+                        <h2>What Your Support Provides</h2>
+                        <p>Every sponsorship directly strengthens three everyday pillars that keep children learning, nourished, and healthy inside our home and partner schools.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 text-center mb-4">
-                        <div class="icon-box" style="font-size: 60px; color: var(--theme-color); margin-bottom: 15px;"><span class="flaticon-apple"></span></div>
-                        <h4>Daily Nutrition</h4>
-                        <p class="mt-3 text">Guarantees 3 wholesome, balanced meals a day for physical and mental development.</p>
-                    </div>
-                    <div class="col-lg-4 col-md-6 text-center mb-4">
-                        <div class="icon-box" style="font-size: 60px; color: var(--theme-color); margin-bottom: 15px;"><span class="flaticon-medical"></span></div>
-                        <h4>Medical Care</h4>
-                        <p class="mt-3 text">Provides routine check-ups, emergency treatments, and general health and wellness.</p>
+                    <div class="vhcs-care-rows">
+                        <div class="vhcs-care-row">
+                            <span class="vhcs-care-num">01</span>
+                            <div>
+                                <h4>Quality Education</h4>
+                                <p>Covers school tuition levies, textbooks, stationery, and complete uniforms from primary through secondary school.</p>
+                            </div>
+                            <span class="vhcs-care-icon flaticon-reading"></span>
+                        </div>
+                        <div class="vhcs-care-row">
+                            <span class="vhcs-care-num">02</span>
+                            <div>
+                                <h4>Daily Nutrition</h4>
+                                <p>Guarantees three wholesome, balanced meals daily tailored to growing toddlers, school children, and youth.</p>
+                            </div>
+                            <span class="vhcs-care-icon flaticon-apple"></span>
+                        </div>
+                        <div class="vhcs-care-row">
+                            <span class="vhcs-care-num">03</span>
+                            <div>
+                                <h4>Medical Care</h4>
+                                <p>Provides routine pediatric check-ups, immunizations, medications, and prompt clinical care whenever needed.</p>
+                            </div>
+                            <span class="vhcs-care-icon flaticon-medical"></span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Impact Statistics -->
-        <section class="funfact-section" style="position: relative; background-image: url(images/background/bg-6.jpg); background-size: cover; background-position: center; padding: 100px 0;">
-            <div style="position: absolute; inset: 0; background: rgba(29, 23, 71, 0.78);"></div>
-            <div class="auto-container" style="position: relative; z-index: 2;">
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="80">0</span>+
-                            </div>
-                            <h4 style="color: #fff;">Children Currently in Program</h4>
+        <section class="vhcs-sp-vision">
+            <div class="auto-container">
+                <div class="vhcs-sp-ledger">
+                    <div class="vhcs-sp-bay">
+                        <span class="vhcs-sp-bay-idx">01 / ENROLLED CARE</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="80">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Children Currently in Program</h4>
+                        <p>Receiving consistent education, daily meals, and family care.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="320">0</span>+
-                            </div>
-                            <h4 style="color: #fff;">Youth Trained in Life Skills</h4>
+                    <div class="vhcs-sp-bay">
+                        <span class="vhcs-sp-bay-idx">02 / YOUTH EMPOWERMENT</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="320">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Youth Trained in Life Skills</h4>
+                        <p>Equipped through workshops, mentoring, and practical training.</p>
                     </div>
-                    <div class="col-lg-4 col-md-6 funfact-block">
-                        <div class="inner-box text-center">
-                            <div class="count-outer count-box">
-                                <span class="count-text" data-speed="3000" data-stop="1250">0</span>+
-                            </div>
-                            <h4 style="color: #fff;">Total Lives Impacted Since 2007</h4>
+                    <div class="vhcs-sp-bay">
+                        <span class="vhcs-sp-bay-idx">03 / SINCE 2007</span>
+                        <div class="count-box">
+                            <span class="count-text" data-speed="3000" data-stop="1250">0</span><span class="count-plus">+</span>
                         </div>
+                        <h4>Total Lives Impacted</h4>
+                        <p>Supported through our Lekki home and Lagos community outreach.</p>
                     </div>
                 </div>
             </div>
         </section>
-
         <!-- Testimonial Section -->
         <style>
             .vhcs-sec-center { text-align: center; padding: 70px 0 30px; }
@@ -408,9 +881,9 @@
         </style>
         <div class="auto-container">
             <div class="sec-title vhcs-sec-center">
-                <h5 style="color: #f57134;">Testimonials</h5>
-                <h1>What People Say About Us</h1>
-                <div class="text">Words from our volunteers, sponsors and friends of the home.</div>
+                <span class="vhcs-steps-kicker">Testimonials</span>
+                <h1 style="font-family: 'Prata', serif; color: #1d1747; margin-bottom: 10px;">What People Say About Us</h1>
+                <div class="text" style="color: #6b6685;">Words from our volunteers, sponsors and friends of the home.</div>
             </div>
         </div>
         <section class="testimonial-section">
@@ -524,28 +997,219 @@
         </section>
 
         <!-- Call to Action -->
-        <section class="about-section text-center" style="background-color: #f8f9fa;">
+        <style>
+            .vhcs-sp-cta {
+                padding: 88px 0;
+                background: #f8f9fa;
+            }
+            .vhcs-sp-cta-sheet {
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+                border: 1px solid #e7e0d6;
+                border-radius: 4px;
+                overflow: hidden;
+                box-shadow: 0 18px 46px rgba(29, 23, 71, 0.06);
+                background: #ffffff;
+            }
+            .vhcs-sp-cta-left {
+                background: #f6f2eb;
+                border-right: 1px solid #e7e0d6;
+                padding: 44px 40px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .vhcs-sp-cta-left h2 {
+                font-family: 'Prata', serif;
+                font-size: 34px;
+                line-height: 1.24;
+                color: #1d1747;
+                margin: 0 0 14px;
+            }
+            .vhcs-sp-cta-left p {
+                font-family: 'Rubik', sans-serif;
+                font-size: 15px;
+                line-height: 1.78;
+                color: #555169;
+                margin: 0 0 26px;
+            }
+            .vhcs-sp-cta-btns {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+            }
+            .vhcs-sp-cta-right {
+                background: #141418;
+                padding: 40px 38px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .vhcs-sp-bank-title {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                color: #f57134;
+                margin-bottom: 6px;
+            }
+            .vhcs-sp-bank-sub {
+                font-family: 'Prata', serif;
+                font-size: 20px;
+                color: #ffffff;
+                margin: 0 0 20px;
+            }
+            .vhcs-sp-bank-rows {
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                margin-bottom: 18px;
+            }
+            .vhcs-sp-bank-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 14px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            }
+            .vhcs-sp-bank-row strong {
+                display: block;
+                font-family: 'Prata', serif;
+                font-size: 15px;
+                font-weight: 400;
+                color: #ffffff;
+            }
+            .vhcs-sp-bank-row small {
+                display: block;
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.56);
+            }
+            .vhcs-sp-bank-num-wrap {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-shrink: 0;
+            }
+            .vhcs-sp-bank-num {
+                font-family: 'Rubik', sans-serif;
+                font-size: 17px;
+                font-weight: 700;
+                letter-spacing: 0.6px;
+                font-variant-numeric: tabular-nums;
+                color: #ffffff;
+            }
+            .vhcs-sp-cta-right .copy-btn {
+                background: rgba(255, 255, 255, 0.08) !important;
+                border: 1px solid rgba(255, 255, 255, 0.24) !important;
+                color: #ffffff !important;
+                border-radius: 3px !important;
+                height: 32px !important;
+                padding: 0 12px !important;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-family: 'Rubik', sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.25s ease, border-color 0.25s ease !important;
+                transform: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+            }
+            .vhcs-sp-cta-right .copy-btn:hover {
+                background: #f57134 !important;
+                border-color: #f57134 !important;
+                transform: none !important;
+                box-shadow: none !important;
+            }
+            .vhcs-sp-cta-right .copy-btn.copied {
+                background: #02c06d !important;
+                border-color: #02c06d !important;
+            }
+            .vhcs-sp-bank-note {
+                font-family: 'Rubik', sans-serif;
+                font-size: 13px;
+                color: rgba(255, 255, 255, 0.7);
+                margin: 0;
+            }
+            .vhcs-sp-bank-note a {
+                color: #ffffff;
+                text-decoration: none;
+                border-bottom: 1px solid #f57134;
+            }
+            @media (max-width: 991px) {
+                .vhcs-sp-cta-sheet {
+                    grid-template-columns: 1fr;
+                }
+                .vhcs-sp-cta-left {
+                    border-right: none;
+                    border-bottom: 1px solid #e7e0d6;
+                }
+            }
+            @media (max-width: 575px) {
+                .vhcs-sp-cta { padding: 64px 0; }
+                .vhcs-sp-cta-left, .vhcs-sp-cta-right { padding: 28px 22px; }
+                .vhcs-sp-cta-left h2 { font-size: 28px; }
+                .vhcs-sp-bank-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+                .vhcs-sp-bank-num-wrap { width: 100%; justify-content: space-between; }
+            }
+        </style>
+        <section class="vhcs-sp-cta">
             <div class="auto-container">
-                <div class="sec-title text-center mb-4">
-                    <h2>Ready to Be a Hero?</h2>
-                    <div class="text">Take the first step. Your generosity is the miracle they've been waiting for.</div>
-                </div>
-                
-                <div class="bank-details-summary mb-5" style="background: #fff; padding: 25px; border-radius: 10px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-                    <h5 class="mb-3" style="color: var(--theme-color-two);">Direct Transfer Accounts</h5>
-                    <p style="margin: 0; font-size: 1.1rem; color: #302c51; font-weight: 500;">
-                        <span class="mr-3"><strong>Zenith:</strong> 1011941681</span>
-                        <span class="mr-3"><strong>Globus:</strong> 1000002999</span>
-                        <span><strong>EcoBank:</strong> 4242016282</span>
-                    </p>
-                </div>
-                
-                <div class="mt-4">
-                    <a href="#" class="theme-btn btn-style-one donate-box-btn"><span>Sponsor Now</span></a>
+                <div class="vhcs-sp-cta-sheet">
+                    <div class="vhcs-sp-cta-left">
+                        <span class="vhcs-sp-kicker">Take the First Step</span>
+                        <h2>Ready to Be a Hero?</h2>
+                        <p>Your steady support covers tuition, uniforms, meals, and healthcare &mdash; turning uncertainty into a confident future for a child at VHCS.</p>
+                        <div class="vhcs-sp-cta-btns">
+                            <a href="#" class="vhcs-sp-btn-primary donate-box-btn">Sponsor Now</a>
+                            <a href="contact.html" class="vhcs-sp-btn-line">Contact Coordinator <i class="fa fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="vhcs-sp-cta-right">
+                        <span class="vhcs-sp-bank-title">Direct Transfer Accounts</span>
+                        <h4 class="vhcs-sp-bank-sub">Vigilant Heart Charitable Society</h4>
+                        <div class="vhcs-sp-bank-rows">
+                            <div class="vhcs-sp-bank-row">
+                                <div>
+                                    <strong>Zenith Bank</strong>
+                                    <small>USSD: *966#</small>
+                                </div>
+                                <div class="vhcs-sp-bank-num-wrap">
+                                    <span class="vhcs-sp-bank-num">1011941681</span>
+                                    <button type="button" class="copy-btn" data-clipboard-text="1011941681"><i class="fa fa-copy"></i><span class="copy-text">Copy</span></button>
+                                </div>
+                            </div>
+                            <div class="vhcs-sp-bank-row">
+                                <div>
+                                    <strong>Globus Bank</strong>
+                                    <small>Direct Transfer</small>
+                                </div>
+                                <div class="vhcs-sp-bank-num-wrap">
+                                    <span class="vhcs-sp-bank-num">1000002999</span>
+                                    <button type="button" class="copy-btn" data-clipboard-text="1000002999"><i class="fa fa-copy"></i><span class="copy-text">Copy</span></button>
+                                </div>
+                            </div>
+                            <div class="vhcs-sp-bank-row">
+                                <div>
+                                    <strong>EcoBank</strong>
+                                    <small>Direct Transfer</small>
+                                </div>
+                                <div class="vhcs-sp-bank-num-wrap">
+                                    <span class="vhcs-sp-bank-num">4242016282</span>
+                                    <button type="button" class="copy-btn" data-clipboard-text="4242016282"><i class="fa fa-copy"></i><span class="copy-text">Copy</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="vhcs-sp-bank-note">Send transfer confirmation to <a href="mailto:info@vigilantheartsociety.org">info@vigilantheartsociety.org</a> or <a href="tel:+2348037183205">+234 803 718 3205</a>.</p>
+                    </div>
                 </div>
             </div>
         </section>
-
         <!-- Main Footer -->
         <style>
             .vhcs-footer {
