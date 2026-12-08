@@ -793,3 +793,179 @@
     .vhcs-sup-footbar { padding: 18px 18px; }
 }
 
+/* Homepage 3-Card Program Focus Section (.causes-section-two) — Desktop & Mobile Redesign */
+.vhcs-focus-mobile-head {
+    display: none;
+}
+.causes-section-two {
+    padding: 0 0 64px;
+}
+.causes-section-two .cause-block-two .inner-box {
+    background: #ffffff;
+    border: 1px solid #e7e0d6;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(29, 23, 71, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.causes-section-two .cause-block-two .inner-box::before {
+    display: none;
+}
+.causes-section-two .cause-block-two .inner-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px rgba(29, 23, 71, 0.13);
+    border-color: #f57134;
+}
+.causes-section-two .cause-block-two .image {
+    overflow: hidden;
+}
+.causes-section-two .cause-block-two .image img {
+    height: 235px;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.55s ease;
+}
+.causes-section-two .cause-block-two .inner-box:hover .image img {
+    transform: scale(1.04);
+}
+.causes-section-two .cause-block-two .image .overlay:before {
+    border-radius: 0;
+    background: rgba(20, 20, 24, 0.72);
+}
+.causes-section-two .cause-block-two .lower-content {
+    box-shadow: none !important;
+    border-radius: 0;
+    background: #ffffff;
+}
+.causes-section-two .cause-block-two .wrapper-box {
+    padding: 24px 24px 22px !important;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.vhcs-cause-kicker {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f57134;
+    margin-bottom: 8px;
+}
+.causes-section-two .cause-block-two h4 {
+    font-family: 'Prata', serif;
+    font-size: 21px;
+    line-height: 1.32;
+    font-weight: 400;
+    margin: 0 0 10px;
+}
+.causes-section-two .cause-block-two h4 a {
+    color: #1d1747;
+    text-decoration: none;
+}
+.causes-section-two .cause-block-two h4 a:hover {
+    color: #f57134;
+}
+.vhcs-cause-desc {
+    font-family: 'Rubik', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #5f5b70;
+    margin: 0 0 18px;
+}
+.vhcs-cause-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #efe9e1;
+}
+.vhcs-cause-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1d1747;
+    text-decoration: none;
+    transition: color 0.25s ease, gap 0.25s ease;
+}
+.vhcs-cause-link:hover {
+    color: #f57134;
+    gap: 11px;
+}
+.vhcs-cause-link i {
+    color: #f57134;
+}
+@media (max-width: 991px) {
+    .causes-section-two {
+        background: #f6f2eb;
+        padding: 40px 0 36px;
+        border-bottom: 1px solid #e7e0d6;
+    }
+    .causes-section-two .cause-wrapper {
+        margin-top: 0 !important;
+    }
+    .vhcs-focus-mobile-head {
+        display: block;
+        margin-bottom: 24px;
+    }
+    .vhcs-focus-mobile-head span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Rubik', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #f57134;
+        margin-bottom: 6px;
+    }
+    .vhcs-focus-mobile-head span::before {
+        content: '';
+        width: 24px;
+        height: 2px;
+        background: #f57134;
+    }
+    .vhcs-focus-mobile-head h2 {
+        font-family: 'Prata', serif;
+        font-size: 27px;
+        line-height: 1.25;
+        color: #1d1747;
+        margin: 0;
+        font-weight: 400;
+    }
+    .causes-section-two .cause-block-two {
+        margin-bottom: 18px;
+    }
+    .causes-section-two .cause-block-two:last-child {
+        margin-bottom: 0;
+    }
+    .causes-section-two .cause-block-two .image .overlay {
+        display: none !important;
+    }
+    .causes-section-two .cause-block-two .inner-box:hover {
+        transform: none;
+    }
+    .causes-section-two .cause-block-two .wrapper-box {
+        padding: 20px 20px 18px !important;
+    }
+    .causes-section-two .cause-block-two h4 {
+        font-size: 19px;
+    }
+}
+@media (max-width: 575px) {
+    .causes-section-two {
+        padding: 32px 0 30px;
+    }
+    .causes-section-two .cause-block-two .image img {
+        height: 215px;
+    }
+    .vhcs-focus-mobile-head h2 {
+        font-size: 24px;
+    }
+}
+
