@@ -798,7 +798,7 @@
     display: none;
 }
 .causes-section-two .cause-block-two .inner-box {
-    background: #ffffff;
+    background: transparent;
     border-radius: 6px;
     padding: 2px;
 }
