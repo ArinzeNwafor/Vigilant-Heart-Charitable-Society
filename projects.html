@@ -1720,10 +1720,25 @@
             .vhcs-vol-aside {
                 background: #f6f2eb;
                 border-right: 1px solid #e7e0d6;
-                padding: 36px 32px;
+                padding: 30px 28px;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+                gap: 16px;
+            }
+            .vhcs-vol-photo {
+                border-radius: 4px;
+                overflow: hidden;
+                border: 1px solid #e2d9cd;
+                aspect-ratio: 16 / 10;
+                background: #eae3d8;
+                flex-shrink: 0;
+            }
+            .vhcs-vol-photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+                display: block;
             }
             .vhcs-vol-kicker {
                 display: inline-flex;
@@ -1756,7 +1771,7 @@
                 font-size: 14px;
                 line-height: 1.7;
                 color: #5f5b70;
-                margin: 0 0 22px;
+                margin: 0;
             }
             .vhcs-vol-ways {
                 border-top: 1px solid #dfd6c9;
@@ -1969,6 +1984,9 @@
                             <span class="vhcs-vol-kicker">Join Our Mission</span>
                             <h2>Become a Volunteer</h2>
                             <p>Your time, presence, and skills help support the children at our home.</p>
+                        </div>
+                        <div class="vhcs-vol-photo">
+                            <img src="images/resource/image-14.jpg" alt="Volunteers and children together at the VHCS home" loading="lazy">
                         </div>
                         <div class="vhcs-vol-ways">
                             <div class="vhcs-vol-way">
