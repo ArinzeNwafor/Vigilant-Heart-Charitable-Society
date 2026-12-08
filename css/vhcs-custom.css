@@ -793,54 +793,38 @@
     .vhcs-sup-footbar { padding: 18px 18px; }
 }
 
-/* Homepage 3-Card Program Focus Section (.causes-section-two) — Desktop & Mobile Redesign */
+/* Homepage 3-Card Program Focus Section (.causes-section-two) — Preserve Initial Desktop Hover + Mobile Redesign */
 .vhcs-focus-mobile-head {
     display: none;
 }
-.causes-section-two {
-    padding: 0 0 64px;
-}
 .causes-section-two .cause-block-two .inner-box {
     background: #ffffff;
-    border: 1px solid #e7e0d6;
-    border-radius: 8px;
-    padding: 0;
-    overflow: hidden;
-    box-shadow: 0 18px 40px rgba(29, 23, 71, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border-radius: 6px;
+    padding: 2px;
 }
 .causes-section-two .cause-block-two .inner-box::before {
-    display: none;
-}
-.causes-section-two .cause-block-two .inner-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 24px 48px rgba(29, 23, 71, 0.13);
-    border-color: #f57134;
+    z-index: 5;
+    pointer-events: none;
 }
 .causes-section-two .cause-block-two .image {
     overflow: hidden;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 .causes-section-two .cause-block-two .image img {
-    height: 235px;
-    border-radius: 0;
+    height: 240px;
     object-fit: cover;
     object-position: center 22%;
-    transition: transform 0.55s ease;
-}
-.causes-section-two .cause-block-two .inner-box:hover .image img {
-    transform: scale(1.04);
-}
-.causes-section-two .cause-block-two .image .overlay:before {
-    border-radius: 0;
-    background: rgba(20, 20, 24, 0.72);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 .causes-section-two .cause-block-two .lower-content {
-    box-shadow: none !important;
-    border-radius: 0;
     background: #ffffff;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
 }
 .causes-section-two .cause-block-two .wrapper-box {
-    padding: 24px 24px 22px !important;
+    padding: 24px 24px 22px;
     display: flex;
     flex-direction: column;
     flex: 1;
